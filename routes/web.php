@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\MataKuliahController;
+use App\Http\Controllers\Auth\LoginController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 $screens = [
@@ -31,7 +34,18 @@ $screens = [
 
 Route::redirect('/', '/login');
 
-Route::view('/login', 'lms.login')->name('login');
+Route::get('/login', function () {
+    if (Auth::check()) {
+        return redirect()->route('lms.screen', ['role' => 'admin', 'page' => 'dashboard']);
+    }
+
+    return view('lms.login');
+})->name('login');
+
+Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+
+Route::get('/admin/mata-kuliah', [MataKuliahController::class, 'index'])->name('admin.mata-kuliah.index');
+Route::post('/admin/mata-kuliah', [MataKuliahController::class, 'store'])->name('admin.mata-kuliah.store');
 
 Route::get('/{role}/{page}', function (string $role, string $page) use ($screens) {
     abort_unless(isset($screens[$role][$page]), 404);

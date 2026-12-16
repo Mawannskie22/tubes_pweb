@@ -10,6 +10,39 @@ document.querySelectorAll('.demo-action').forEach((button) => {
     });
 });
 
+document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+    const input = document.getElementById(button.dataset.passwordToggle);
+
+    button.addEventListener('click', () => {
+        const reveal = input.type === 'password';
+        input.type = reveal ? 'text' : 'password';
+        button.classList.toggle('is-revealed', reveal);
+        button.setAttribute('aria-label', reveal ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    });
+});
+
+document.querySelectorAll('[data-modal-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+        document.getElementById(button.dataset.modalOpen)?.showModal();
+    });
+});
+
+document.querySelectorAll('dialog').forEach((dialog) => {
+    dialog.querySelectorAll('[data-modal-close]').forEach((button) => {
+        button.addEventListener('click', () => dialog.close());
+    });
+
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+
+    if (dialog.hasAttribute('data-autoopen')) {
+        dialog.showModal();
+    }
+});
+
 document.querySelectorAll('[data-table-search]').forEach((input) => {
     input.addEventListener('input', () => {
         const table = document.getElementById(input.dataset.tableSearch);

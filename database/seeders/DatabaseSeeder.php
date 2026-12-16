@@ -17,9 +17,11 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@kampus.ac.id'],
+            ['name' => 'Admin Labor', 'password' => 'password', 'email_verified_at' => now()],
+        );
+
+        $this->call(MataKuliahSeeder::class);
     }
 }

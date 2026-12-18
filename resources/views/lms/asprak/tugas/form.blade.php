@@ -79,6 +79,7 @@
                         @include('lms.asprak.tugas.test-case', ['index' => $index, 'case' => $case])
                     @endforeach
                 </div>
+                <output id="case-total" class="meta" aria-live="polite"></output>
                 <button class="button button--soft justify-self-start" id="add-algorithm-case" type="button">Tambah test case</button>
             </section>
 
@@ -107,7 +108,23 @@
                 caseList.insertAdjacentHTML('beforeend', document.getElementById('algorithm-case-template').innerHTML.replaceAll('__INDEX__', String(Math.max(-1, ...ids) + 1)));
             });
             caseList?.addEventListener('click', event => { if (event.target.matches('[data-remove-case]') && caseList.children.length > 1) event.target.closest('[data-test-case]').remove(); });
+            const updateCases = () => {
+                const cases = [...caseList.children];
+                const points = cases.reduce((sum, row) => sum + (row.querySelector('input[type=number]').valueAsNumber || 0), 0);
+                document.getElementById('case-total').textContent = cases.length + ' test case · ' + points + ' poin';
+                cases.forEach((row, index) => {
+                    const sample = row.querySelector('select').value === '1';
+                    row.dataset.visibility = sample ? 'sample' : 'hidden';
+                    row.querySelector('[data-case-label]').textContent = 'Test case ' + (index + 1) + (sample ? ' · Contoh publik' : ' · Tersembunyi');
+                    row.querySelector('[data-remove-case]').disabled = cases.length === 1;
+                });
+                document.getElementById('add-algorithm-case').disabled = cases.length >= 8;
+            };
+            new MutationObserver(updateCases).observe(caseList, { childList: true });
+            caseList.addEventListener('input', updateCases);
+            taskType.addEventListener('change', updateCases);
             syncCases();
+            updateCases();
         </script>
     @endpush
 @endsection

@@ -13,6 +13,7 @@ class RoleAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
+    #[TestWith([UserRole::SuperAdmin, '/superadmin/dashboard'])]
     #[TestWith([UserRole::Admin, '/admin/dashboard'])]
     #[TestWith([UserRole::Asprak, '/asprak/dashboard'])]
     #[TestWith([UserRole::Praktikan, '/praktikan/dashboard'])]
@@ -29,6 +30,7 @@ class RoleAuthenticationTest extends TestCase
         $this->get(route('login'))->assertRedirect($dashboard);
     }
 
+    #[TestWith(['/superadmin/dashboard'])]
     #[TestWith(['/admin/dashboard'])]
     #[TestWith(['/asprak/dashboard'])]
     #[TestWith(['/praktikan/dashboard'])]
@@ -46,6 +48,7 @@ class RoleAuthenticationTest extends TestCase
 
     #[TestWith([UserRole::Asprak])]
     #[TestWith([UserRole::Praktikan])]
+    #[TestWith([UserRole::SuperAdmin])]
     public function test_non_admin_cannot_access_mata_kuliah(UserRole $role): void
     {
         $user = User::factory()->withRole($role)->create();
@@ -61,6 +64,12 @@ class RoleAuthenticationTest extends TestCase
         $this->assertDatabaseCount('mata_kuliah', 0);
     }
 
+    #[TestWith([UserRole::Admin, '/superadmin/dashboard'])]
+    #[TestWith([UserRole::Asprak, '/superadmin/dashboard'])]
+    #[TestWith([UserRole::Praktikan, '/superadmin/dashboard'])]
+    #[TestWith([UserRole::SuperAdmin, '/admin/dashboard'])]
+    #[TestWith([UserRole::SuperAdmin, '/asprak/dashboard'])]
+    #[TestWith([UserRole::SuperAdmin, '/praktikan/dashboard'])]
     #[TestWith([UserRole::Admin, '/asprak/dashboard'])]
     #[TestWith([UserRole::Praktikan, '/asprak/dashboard'])]
     #[TestWith([UserRole::Admin, '/praktikan/dashboard'])]

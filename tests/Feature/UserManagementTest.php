@@ -13,11 +13,78 @@ class UserManagementTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_an_admin_cannot_create_or_modify_a_superadmin_account(): void
+    {
+        $admin = User::factory()->withRole(UserRole::Admin)->create();
+        $superadmin = User::factory()->withRole(UserRole::SuperAdmin)->create();
+
+        $this->actingAs($admin)->post(route('admin.pengguna.store'), [
+            'name' => 'Dosen Baru',
+            'email' => 'dosen.baru@example.test',
+            'role' => 'superadmin',
+            'password' => 'password-baru',
+            'password_confirmation' => 'password-baru',
+        ])->assertSessionHasErrors(['role' => 'Pilih peran dari daftar.']);
+
+        $this->get(route('admin.pengguna.edit', $superadmin))->assertForbidden();
+        $this->patch(route('admin.pengguna.update', $superadmin), [
+            'name' => 'Nama Diubah',
+            'email' => $superadmin->email,
+            'role' => 'praktikan',
+        ])->assertForbidden();
+        $this->patch(route('admin.pengguna.deactivate', $superadmin))->assertForbidden();
+
+        $this->assertDatabaseHas('users', ['id' => $superadmin->id, 'role' => 'superadmin', 'is_active' => true, 'name' => $superadmin->name]);
+        $this->assertDatabaseCount('users', 2);
+    }
+
+    public function test_an_admin_cannot_promote_an_existing_account_to_superadmin(): void
+    {
+        $admin = User::factory()->withRole(UserRole::Admin)->create();
+        $user = User::factory()->withRole(UserRole::Asprak)->create();
+
+        $this->actingAs($admin)->patch(route('admin.pengguna.update', $user), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'role' => 'superadmin',
+        ])->assertSessionHasErrors(['role' => 'Pilih peran dari daftar.']);
+
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'role' => 'asprak']);
+    }
+
+    public function test_an_admin_cannot_create_or_manage_another_admin_account(): void
+    {
+        $admin = User::factory()->withRole(UserRole::Admin)->create();
+        $otherAdmin = User::factory()->withRole(UserRole::Admin)->create();
+
+        $this->actingAs($admin)->post(route('admin.pengguna.store'), [
+            'name' => 'Aslab Baru',
+            'email' => 'aslab.baru@example.test',
+            'role' => 'admin',
+            'password' => 'password-baru',
+            'password_confirmation' => 'password-baru',
+        ])->assertSessionHasErrors(['role' => 'Pilih peran dari daftar.']);
+
+        $this->get(route('admin.pengguna.edit', $otherAdmin))->assertForbidden();
+        $this->patch(route('admin.pengguna.update', $otherAdmin), [
+            'name' => 'Nama Diubah',
+            'email' => $otherAdmin->email,
+            'role' => 'asprak',
+        ])->assertForbidden();
+        $this->patch(route('admin.pengguna.deactivate', $otherAdmin))->assertForbidden();
+
+        $this->get(route('admin.pengguna.index'))->assertOk()
+            ->assertDontSeeText($otherAdmin->name);
+        $this->assertDatabaseCount('users', 2);
+        $this->assertDatabaseHas('users', ['id' => $otherAdmin->id, 'role' => 'admin', 'is_active' => true]);
+    }
+
     public function test_a_guest_cannot_open_the_users_list(): void
     {
         $this->get(route('admin.pengguna.index'))->assertRedirectToRoute('login');
     }
 
+    #[TestWith([UserRole::SuperAdmin])]
     #[TestWith([UserRole::Asprak])]
     #[TestWith([UserRole::Praktikan])]
     public function test_non_admins_cannot_manage_users(UserRole $role): void
@@ -162,27 +229,23 @@ class UserManagementTest extends TestCase
         $this->assertDatabaseHas('users', ['id' => $user->id, 'is_active' => false, 'remember_token' => null]);
     }
 
-    public function test_an_admin_cannot_deactivate_their_own_account_even_with_another_admin(): void
+    public function test_an_admin_cannot_deactivate_their_own_account(): void
     {
         $admin = User::factory()->withRole(UserRole::Admin)->create();
-        User::factory()->withRole(UserRole::Admin)->create();
-
         $this->actingAs($admin)->patch(route('admin.pengguna.deactivate', $admin))
-            ->assertSessionHasErrors(['account' => 'Kamu tidak bisa mencabut akses administrator dari akun sendiri.']);
+            ->assertForbidden();
 
         $this->assertDatabaseHas('users', ['id' => $admin->id, 'is_active' => true, 'role' => 'admin']);
     }
 
-    public function test_the_last_active_admin_cannot_be_demoted(): void
+    public function test_an_admin_cannot_change_their_own_role(): void
     {
         $admin = User::factory()->withRole(UserRole::Admin)->create();
-        User::factory()->withRole(UserRole::Admin)->create(['is_active' => false]);
-
         $this->actingAs($admin)->patch(route('admin.pengguna.update', $admin), [
             'name' => $admin->name,
             'email' => $admin->email,
             'role' => 'praktikan',
-        ])->assertSessionHasErrors(['account' => 'Setidaknya satu administrator harus tetap aktif.']);
+        ])->assertForbidden();
 
         $this->assertDatabaseHas('users', ['id' => $admin->id, 'role' => 'admin']);
     }

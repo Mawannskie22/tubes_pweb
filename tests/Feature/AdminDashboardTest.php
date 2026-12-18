@@ -19,6 +19,7 @@ class AdminDashboardTest extends TestCase
     public function test_dashboard_counts_real_data_and_excludes_inactive_accounts_and_classes(): void
     {
         $admin = User::factory()->withRole(UserRole::Admin)->create();
+        User::factory()->withRole(UserRole::SuperAdmin)->create();
         $assistant = User::factory()->withRole(UserRole::Asprak)->create(['name' => 'Asisten Web']);
         $activeCourse = MataKuliah::factory()->create(['nama' => 'Pemrograman Web']);
         $inactiveCourse = MataKuliah::factory()->inactive()->create(['nama' => 'Mata Kuliah Arsip']);
@@ -33,7 +34,7 @@ class AdminDashboardTest extends TestCase
 
         $this->actingAs($admin)->get(route('admin.dashboard.index'))
             ->assertOk()
-            ->assertViewHas('activeAccountCount', 5)
+            ->assertViewHas('activeAccountCount', 4)
             ->assertViewHas('courseCount', 2)
             ->assertViewHas('activeClassCount', 1)
             ->assertViewHas('recentClasses', fn (Collection $classes): bool => $classes->first()->praktikan_terdaftar === 1)

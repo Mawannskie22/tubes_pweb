@@ -32,7 +32,7 @@ class KuisController extends Controller
 
     public function show(Request $request, Kuis $kuis, AttemptKuis $attempt, CompleteQuizAttempt $complete): View|RedirectResponse
     {
-        $quiz = $this->visible($request->user())->with('soal')->findOrFail($kuis->id);
+        $quiz = $this->visible($request->user())->with(['soal', 'kelasPraktikum.mataKuliah'])->findOrFail($kuis->id);
         $attempt = $quiz->attempts()->where('praktikan_id', $request->user()->id)->findOrFail($attempt->id);
 
         if ($attempt->submitted_at !== null || now()->greaterThanOrEqualTo($attempt->expires_at)) {

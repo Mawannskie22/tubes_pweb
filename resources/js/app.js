@@ -147,7 +147,7 @@ document.querySelectorAll('.quiz-attempt').forEach(quiz => {
     form.addEventListener('submit', event => {
         if (dialog.open) return;
         event.preventDefault();
-        dialog.querySelector('[data-summary]').textContent = quiz.querySelector('output').textContent + '.';
+        dialog.querySelector('[data-summary]').textContent = quiz.querySelector('.quiz-progress output').textContent + '.';
         dialog.showModal();
     });
     dialog.querySelector('[data-confirm]').addEventListener('click', () => {
@@ -161,10 +161,25 @@ document.querySelectorAll('.quiz-attempt').forEach(quiz => {
             links[index].ariaLabel = 'Soal ' + (index + 1) + (answered ? ', terjawab' : ', belum terjawab');
         });
         progress.value = quiz.querySelectorAll('input[type=radio]:checked').length;
-        quiz.querySelector('output').textContent = progress.value + ' dari ' + progress.max + ' soal terjawab';
+        quiz.querySelector('.quiz-progress output').textContent = progress.value + ' dari ' + progress.max + ' soal terjawab';
     };
     quiz.addEventListener('change', updateProgress);
     updateProgress();
+    const deadline = quiz.querySelector('[data-quiz-deadline]');
+    const countdown = quiz.querySelector('[data-quiz-countdown]');
+    if (deadline && countdown) {
+        const expiresAt = new Date(deadline.dateTime).getTime();
+        const updateCountdown = () => {
+            const secondsLeft = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
+            const minutes = Math.floor(secondsLeft / 60);
+            const seconds = String(secondsLeft % 60).padStart(2, '0');
+            countdown.textContent = secondsLeft ? `${minutes}:${seconds} tersisa` : 'Waktu pengerjaan habis';
+            countdown.classList.toggle('is-urgent', secondsLeft <= 300);
+            if (!secondsLeft) window.clearInterval(timer);
+        };
+        const timer = window.setInterval(updateCountdown, 1000);
+        updateCountdown();
+    }
 });
 
 document.addEventListener('submit', event => {
@@ -242,15 +257,30 @@ if (questions) {
         const count = questions.children.length;
         add.disabled = count >= 20;
         document.querySelector('#quiz-count').textContent = count + ' dari 20 soal';
+        document.querySelector('#quiz-points').textContent = [...questions.querySelectorAll('input[name$="[poin]"]')]
+            .reduce((total, field) => total + (field.valueAsNumber || 0), 0) + ' poin total';
+        [...questions.children].forEach((question, index) => {
+            question.querySelector('h3').textContent = 'Soal ' + (index + 1);
+            const remove = question.querySelector('[data-remove-question]');
+            remove.disabled = count === 1;
+            remove.setAttribute('aria-label', 'Hapus soal ' + (index + 1));
+        });
     };
     add.addEventListener('click', () => {
         const fields = [...questions.querySelectorAll('[name^="soal["]')];
         const index = Math.max(-1, ...fields.map(field => Number(field.name.match(/^soal\[(\d+)\]/)?.[1] ?? -1))) + 1;
         const template = document.querySelector('#question-template');
         questions.insertAdjacentHTML('beforeend', template.innerHTML.replaceAll('__INDEX__', String(index)));
-        questions.lastElementChild.querySelector('h3').textContent = 'Soal ' + questions.children.length;
         questions.lastElementChild.querySelector('textarea').focus();
         syncQuestions();
+    });
+    questions.addEventListener('click', event => {
+        if (!event.target.closest('[data-remove-question]') || questions.children.length === 1) return;
+        event.target.closest('[data-question-editor]').remove();
+        syncQuestions();
+    });
+    questions.addEventListener('input', event => {
+        if (event.target.matches('input[name$="[poin]"]')) syncQuestions();
     });
     syncQuestions();
 }

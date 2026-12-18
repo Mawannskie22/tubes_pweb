@@ -1,6 +1,8 @@
-<div class="rounded-xl border border-slate-200 p-4"><h3 class="mb-3 font-semibold">Soal {{ $loop->iteration ?? (is_numeric($index) ? $index + 1 : 'baru') }}</h3><div class="grid gap-3">
-    <label>Pertanyaan<textarea class="input" name="soal[{{ $index }}][pertanyaan]" rows="2" required maxlength="2000">{{ $question['pertanyaan'] }}</textarea></label>
-    <div class="grid gap-2 sm:grid-cols-2">@foreach (['A','B','C','D'] as $letter)<label>Opsi {{ $letter }}<input class="input" name="soal[{{ $index }}][opsi][{{ $letter }}]" value="{{ $question['opsi'][$letter] ?? '' }}" required maxlength="1000"></label>@endforeach</div>
-    <label>Jawaban benar<select class="input" name="soal[{{ $index }}][kunci]">@foreach (['A','B','C','D'] as $letter)<option value="{{ $letter }}" @selected(($question['kunci'] ?? 'A') === $letter)>{{ $letter }}</option>@endforeach</select></label>
-    <label>Poin<input class="input" type="number" name="soal[{{ $index }}][poin]" min="1" max="100" value="{{ $question['poin'] ?? 10 }}" required></label>
-</div></div>
+<div class="quiz-editor-question" data-question-editor>
+    <div class="quiz-editor-question-head"><div><h3>Soal {{ $loop->iteration ?? (is_numeric($index) ? $index + 1 : 'baru') }}</h3><p>Pilihan ganda &middot; satu jawaban benar</p></div><button class="quiz-remove-question" type="button" data-remove-question aria-label="Hapus soal {{ $loop->iteration ?? (is_numeric($index) ? $index + 1 : 'baru') }}">Hapus soal</button></div>
+    <div class="quiz-editor-question-fields">
+        <div><label class="field-label" for="question-{{ $index }}-text">Pertanyaan</label><textarea class="input" id="question-{{ $index }}-text" name="soal[{{ $index }}][pertanyaan]" rows="3" required maxlength="2000" placeholder="Tulis pertanyaan yang jelas dan spesifik.">{{ $question['pertanyaan'] ?? '' }}</textarea></div>
+        <div class="quiz-editor-options">@foreach (['A', 'B', 'C', 'D'] as $letter)<div><label class="field-label" for="question-{{ $index }}-{{ $letter }}">Pilihan {{ $letter }}</label><input class="input" id="question-{{ $index }}-{{ $letter }}" name="soal[{{ $index }}][opsi][{{ $letter }}]" value="{{ $question['opsi'][$letter] ?? '' }}" required maxlength="1000"></div>@endforeach</div>
+        <div class="quiz-editor-answer"><div><label class="field-label" for="question-{{ $index }}-key">Jawaban benar</label><select class="input" id="question-{{ $index }}-key" name="soal[{{ $index }}][kunci]">@foreach (['A', 'B', 'C', 'D'] as $letter)<option value="{{ $letter }}" @selected(($question['kunci'] ?? 'A') === $letter)>Pilihan {{ $letter }}</option>@endforeach</select></div><div><label class="field-label" for="question-{{ $index }}-points">Poin</label><input class="input" id="question-{{ $index }}-points" type="number" name="soal[{{ $index }}][poin]" min="1" max="100" value="{{ $question['poin'] ?? 10 }}" required></div></div>
+    </div>
+</div>

@@ -1,15 +1,3 @@
-document.querySelectorAll('.demo-action').forEach((button) => {
-    button.addEventListener('click', () => {
-        const toast = document.createElement('div');
-        toast.className = 'toast';
-        toast.setAttribute('role', 'status');
-        toast.textContent = button.dataset.message || 'Fitur ini adalah pratinjau desain.';
-        document.querySelector('.toast')?.remove();
-        document.body.append(toast);
-        window.setTimeout(() => toast.remove(), 3800);
-    });
-});
-
 document.querySelectorAll('[data-password-toggle]').forEach((button) => {
     const input = document.getElementById(button.dataset.passwordToggle);
 
@@ -92,13 +80,206 @@ document.querySelectorAll('[data-class-weights]').forEach((group) => {
     output.hidden = false;
 });
 
-document.getElementById('export-csv')?.addEventListener('click', () => {
-    const rows = [...document.querySelectorAll('#grade-table tr')];
-    const csv = rows.map((row) => [...row.cells].map((cell) => `"${cell.textContent.trim().replaceAll('"', '""')}"`).join(',')).join('\r\n');
-    const url = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'rekap-nilai-demo.csv';
-    link.click();
-    URL.revokeObjectURL(url);
+const navigation = document.querySelector('#navigation');
+const toggle = document.querySelector('.menu-toggle');
+const profile = document.querySelector('.profile');
+
+if (navigation && toggle) {
+    const drawer = document.querySelector('.drawer');
+    const mobile = matchMedia('(max-width: 900px)');
+    const shell = navigation.parentElement;
+    navigation.querySelector('.drawer-close').addEventListener('click', () => drawer.close());
+    const syncNavigation = () => {
+        if (drawer.open) drawer.close();
+        if (mobile.matches) drawer.append(navigation);
+        else shell.prepend(navigation);
+        toggle.setAttribute('aria-expanded', String(!mobile.matches && !shell.classList.contains('compact')));
+    };
+    syncNavigation();
+    mobile.addEventListener('change', syncNavigation);
+    drawer.addEventListener('close', () => {
+        if (mobile.matches) toggle.setAttribute('aria-expanded', 'false');
+    });
+    toggle.addEventListener('click', () => {
+        if (mobile.matches) {
+            drawer.showModal();
+            toggle.setAttribute('aria-expanded', 'true');
+            navigation.querySelector('[aria-current]')?.focus();
+        } else {
+            toggle.setAttribute('aria-expanded', String(!shell.classList.toggle('compact')));
+        }
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && profile?.open) {
+            profile.open = false;
+            profile.querySelector('summary').focus();
+        }
+    });
+    document.addEventListener('click', event => {
+        if (profile?.open && !profile.contains(event.target)) profile.open = false;
+    });
+}
+
+document.querySelectorAll('.table-wrap').forEach(wrapper => {
+    const hint = wrapper.previousElementSibling;
+    const updateOverflow = () => {
+        const scrollable = wrapper.scrollWidth > wrapper.clientWidth;
+        wrapper.tabIndex = scrollable ? 0 : -1;
+        if (hint?.classList.contains('admin-scroll-hint')) hint.hidden = !scrollable;
+    };
+    const observer = new ResizeObserver(updateOverflow);
+    observer.observe(wrapper);
+    const table = wrapper.querySelector('table');
+    if (table) observer.observe(table);
+    updateOverflow();
+    if (!wrapper.hasAttribute('aria-labelledby')) {
+        wrapper.setAttribute('role', 'region');
+        wrapper.setAttribute('aria-label', wrapper.closest('section')?.querySelector('h2')?.textContent || 'Tabel data');
+    }
 });
+
+document.querySelectorAll('.quiz-attempt').forEach(quiz => {
+    const progress = quiz.querySelector('progress');
+    const questions = [...quiz.querySelectorAll('fieldset')];
+    const links = [...quiz.querySelectorAll('.question-map a')];
+    const form = quiz.querySelector('form');
+    const dialog = quiz.querySelector('dialog');
+    form.addEventListener('submit', event => {
+        if (dialog.open) return;
+        event.preventDefault();
+        dialog.querySelector('[data-summary]').textContent = quiz.querySelector('output').textContent + '.';
+        dialog.showModal();
+    });
+    dialog.querySelector('[data-confirm]').addEventListener('click', () => {
+        form.requestSubmit();
+        dialog.close();
+    });
+    const updateProgress = () => {
+        questions.forEach((question, index) => {
+            const answered = !!question.querySelector(':checked');
+            links[index].classList.toggle('answered', answered);
+            links[index].ariaLabel = 'Soal ' + (index + 1) + (answered ? ', terjawab' : ', belum terjawab');
+        });
+        progress.value = quiz.querySelectorAll('input[type=radio]:checked').length;
+        quiz.querySelector('output').textContent = progress.value + ' dari ' + progress.max + ' soal terjawab';
+    };
+    quiz.addEventListener('change', updateProgress);
+    updateProgress();
+});
+
+document.addEventListener('submit', event => {
+    const form = event.target;
+    if (event.defaultPrevented || form.method !== 'post') return;
+    if (form.getAttribute('aria-busy') === 'true') return event.preventDefault();
+    form.setAttribute('aria-busy', 'true');
+});
+window.addEventListener('pageshow', () => {
+    document.querySelectorAll('form[aria-busy]').forEach(form => form.removeAttribute('aria-busy'));
+});
+
+// Refresh only the server-rendered review or attempt history, keeping drafts intact.
+const waiting = document.querySelector('#review[data-waiting], #attempt-history:has([data-judge-status-url])');
+if (waiting) {
+    const refresh = async () => {
+        if (!document.hidden && !document.querySelector('form[aria-busy]')) {
+            try {
+                const response = await fetch(location.href, { cache: 'no-store', redirect: 'error' });
+                if (!response.ok) return;
+                const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const next = html.getElementById(waiting.id);
+                if (!next) return;
+                if (next.textContent !== waiting.textContent) {
+                    waiting.replaceChildren(...next.childNodes);
+                }
+                if (!next.hasAttribute('data-waiting') && !waiting.querySelector('[data-judge-status-url]')) {
+                    waiting.removeAttribute('data-waiting');
+                    return;
+                }
+            } catch {
+                // A transient network failure leaves the last known status visible.
+            }
+        }
+        window.setTimeout(refresh, 8000);
+    };
+    window.setTimeout(refresh, 6000);
+}
+
+document.getElementById('enrollment-csv')?.addEventListener('change', event => {
+    const file = event.target.files[0];
+    document.getElementById('csv-info').textContent = file
+        ? file.name + ' · ' + Math.ceil(file.size / 1024) + ' KB'
+        : '';
+});
+
+document.querySelectorAll('.local-filter').forEach(filter => {
+    const entries = [...filter.closest('.panel').querySelectorAll('[data-entry]')];
+    if (entries.length < 2) return;
+    filter.hidden = false;
+    const input = filter.querySelector('input');
+    const apply = () => {
+        const query = input.value.trim().toLocaleLowerCase('id');
+        for (const entry of entries) {
+            entry.hidden = !entry.textContent.toLocaleLowerCase('id').includes(query);
+        }
+        filter.querySelector('output').textContent = query ? entries.filter(row => !row.hidden).length + ' hasil' : '';
+    };
+    input.addEventListener('input', apply);
+    window.addEventListener('pageshow', apply);
+});
+
+document.addEventListener('click', event => {
+    const wrap = event.target.closest('[data-wrap]');
+    if (wrap) {
+        const wrapped = wrap.closest('.source').classList.toggle('wrapped');
+        wrap.setAttribute('aria-pressed', String(wrapped));
+    }
+});
+
+const questions = document.querySelector('#quiz-questions');
+if (questions) {
+    const add = document.querySelector('#add-question');
+    const syncQuestions = () => {
+        const count = questions.children.length;
+        add.disabled = count >= 20;
+        document.querySelector('#quiz-count').textContent = count + ' dari 20 soal';
+    };
+    add.addEventListener('click', () => {
+        const fields = [...questions.querySelectorAll('[name^="soal["]')];
+        const index = Math.max(-1, ...fields.map(field => Number(field.name.match(/^soal\[(\d+)\]/)?.[1] ?? -1))) + 1;
+        const template = document.querySelector('#question-template');
+        questions.insertAdjacentHTML('beforeend', template.innerHTML.replaceAll('__INDEX__', String(index)));
+        questions.lastElementChild.querySelector('h3').textContent = 'Soal ' + questions.children.length;
+        questions.lastElementChild.querySelector('textarea').focus();
+        syncQuestions();
+    });
+    syncQuestions();
+}
+
+const editor = document.querySelector('#source-code');
+if (editor) {
+    const container = editor.closest('.editor');
+    const lines = container.querySelector('.lines');
+    const position = container.querySelector('.position');
+    const expand = container.querySelector('[data-expand]');
+    const syncScroll = () => { lines.scrollTop = editor.scrollTop; };
+    const updateLines = () => {
+        const count = editor.value.split('\n').length;
+        if (lines.dataset.count !== String(count)) {
+            lines.textContent = Array.from({length: count}, (_, i) => i + 1).join('\n');
+            lines.dataset.count = String(count);
+        }
+        position.textContent = count + ' baris · ' + editor.value.length + ' / ' + editor.maxLength;
+        syncScroll();
+    };
+    editor.addEventListener('input', updateLines);
+    editor.addEventListener('scroll', syncScroll);
+    window.addEventListener('pageshow', updateLines);
+    expand.addEventListener('click', () => {
+        const wide = editor.closest('.task-work').classList.toggle('wide');
+        expand.setAttribute('aria-pressed', String(wide));
+        expand.textContent = wide ? 'Perkecil' : 'Perluas';
+        editor.focus({preventScroll: true});
+        container.scrollIntoView({block: 'nearest'});
+    });
+    updateLines();
+}

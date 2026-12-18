@@ -5,6 +5,10 @@
     'subtitle' => 'Kelola akun Asprak dan Praktikan.',
 ])
 
+@section('actions')
+    <a class="button button--dark" href="{{ route('admin.pengguna.create') }}">Tambah pengguna</a>
+@endsection
+
 @section('content')
     @if (session('status'))
         <p class="flash-note" role="status">{{ session('status') }}</p>
@@ -20,7 +24,7 @@
                 <h2 id="users-heading">Daftar pengguna</h2>
                 <p>{{ $users->total() }} {{ $search !== '' || $selectedRole ? 'pengguna ditemukan' : 'akun terdaftar' }}</p>
             </div>
-            <a class="button button--dark" href="{{ route('admin.pengguna.create') }}">Tambah pengguna</a>
+
         </div>
 
         <form class="flex flex-wrap items-end gap-3 px-4 pb-4 sm:px-6" method="GET" action="{{ route('admin.pengguna.index') }}">

@@ -5,6 +5,10 @@
     'subtitle' => 'Enrollment dan kelas aktif di Telkom University.',
 ])
 
+@section('actions')
+    <a class="button button--dark" href="{{ route('admin.kelas.create') }}">Buat kelas</a>
+@endsection
+
 @section('content')
     <div class="admin-metrics" aria-label="Ikhtisar aktivitas">
         <a href="{{ route('admin.pengguna.index') }}">
@@ -24,16 +28,14 @@
         </a>
     </div>
 
-    <section class="admin-panel" aria-labelledby="dashboard-enrollment-heading">
-        <div class="admin-section-heading">
-            <div>
-                <h2 id="dashboard-enrollment-heading">Enrollment</h2>
-                <p>{{ number_format($approvedEnrollmentCount, 0, ',', '.') }} pendaftaran disetujui · {{ number_format($pendingEnrollmentCount, 0, ',', '.') }} permintaan menunggu</p>
-            </div>
-            <a class="button button--soft" href="{{ route('admin.enrollment.index') }}">Lihat enrollment</a>
-        </div>
-    </section>
+    <div class="inbox"><h2>Perlu ditinjau</h2>
+        <a href="{{ route('admin.enrollment.index') }}">
+            <strong>{{ $pendingEnrollmentCount }}</strong> permintaan menunggu
+            <span class="meta">{{ number_format($approvedEnrollmentCount, 0, ',', '.') }} pendaftaran disetujui</span>
+        </a>
+        <a href="{{ route('admin.bantuan.index') }}"><strong>{{ $openHelpCount }}</strong> bantuan terbuka</a>
 
+    </div>
     <div class="admin-overview">
         <section class="admin-panel" aria-labelledby="admin-roles-heading">
             <div class="admin-section-heading">

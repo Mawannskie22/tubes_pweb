@@ -5,6 +5,10 @@
     'subtitle' => 'Kelola kelas praktikum, periode, dan bobot nilai. Penugasan Asprak ditentukan Dosen Koordinator.',
 ])
 
+@section('actions')
+    <a class="button button--dark" href="{{ route('admin.kelas.create') }}">Buat kelas</a>
+@endsection
+
 @section('content')
     @if (session('status'))
         <p class="flash-note" role="status">{{ session('status') }}</p>
@@ -18,7 +22,7 @@
             </div>
             <div class="flex flex-wrap gap-2">
                 <a class="button button--soft" href="{{ route('admin.enrollment.index') }}">Kelola enrollment</a>
-                <a class="button button--dark" href="{{ route('admin.kelas.create') }}">Buat kelas</a>
+
             </div>
         </div>
 

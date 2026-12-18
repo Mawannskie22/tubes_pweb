@@ -5,6 +5,10 @@
     'subtitle' => 'Daftarkan praktikan ke kelas dan tinjau permintaan masuk.',
 ])
 
+@section('actions')
+    <a class="button button--dark" href="{{ route('admin.enrollment.create') }}">Daftarkan praktikan</a>
+@endsection
+
 @section('content')
     @if (session('status'))
         <p class="flash-note" role="status">{{ session('status') }}</p>
@@ -18,7 +22,7 @@
             </div>
             <div class="flex flex-wrap gap-2">
                 <a class="button button--soft" href="{{ route('admin.enrollment.import.index') }}">Impor daftar</a>
-                <a class="button button--dark" href="{{ route('admin.enrollment.create') }}">Daftarkan praktikan</a>
+
             </div>
         </div>
         @if ($pending->count() > 0)

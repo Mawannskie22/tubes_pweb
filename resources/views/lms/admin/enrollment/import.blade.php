@@ -33,6 +33,7 @@ praktikan@kampus.ac.id,PW-201,24-04,Ganjil,2026/2027</pre>
                     <input class="input" id="enrollment-csv" name="csv" type="file" accept=".csv,text/csv" required
                         aria-describedby="csv-format{{ $errors->has('csv') ? ' import-csv-error' : '' }}"
                         @error('csv') aria-invalid="true" @enderror>
+                    <output class="meta" for="enrollment-csv" id="csv-info"></output>
                     @error('csv')
                         <p class="admin-field-error" id="import-csv-error" role="alert">{{ $message }}</p>
                     @enderror

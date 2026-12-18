@@ -5,6 +5,10 @@
     'subtitle' => 'Daftar mata kuliah yang membuka kelas praktikum.',
 ])
 
+@section('actions')
+    <button class="button button--dark" type="button" data-modal-open="mata-kuliah-modal" aria-haspopup="dialog">Tambah mata kuliah</button>
+@endsection
+
 @section('content')
     @if (session('status'))
         <p class="flash-note" role="status">{{ session('status') }}</p>
@@ -16,7 +20,7 @@
                 <h2 id="courses-heading">Daftar mata kuliah</h2>
                 <p>{{ $mataKuliah->count() }} mata kuliah terdaftar</p>
             </div>
-            <button class="button button--dark" type="button" data-modal-open="mata-kuliah-modal" aria-haspopup="dialog">Tambah mata kuliah</button>
+
         </div>
         @if ($mataKuliah->isNotEmpty())
             <div class="admin-table-toolbar">

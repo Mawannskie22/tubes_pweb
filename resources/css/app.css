@@ -243,6 +243,8 @@ body{background:#f1f5ff}
 .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
 .modal-actions .button{margin:0}
 @media(max-width:700px){.modal-form{padding:22px 20px}.modal-actions{flex-direction:column-reverse}.modal-actions .button{width:100%}}
+
+.quiz-editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.quiz-draft-list{display:grid;gap:8px}.quiz-draft-item{width:100%;padding:11px 12px;text-align:left;border:1px solid #dce4f7;border-radius:9px;background:#fff;color:#18315a;font:inherit;font-size:13px;cursor:pointer}.quiz-draft-item:hover,.quiz-draft-item.is-current{background:#f1f5ff;border-color:#a9bce5}.quiz-question-card{border:1px solid #e9dcda;border-radius:12px;padding:16px;margin-bottom:14px}.quiz-question-card .section-heading{align-items:center;margin-bottom:12px}.quiz-question-card .field-label{display:block;margin:12px 0 6px}.quiz-question-card .input{width:100%}.quiz-option-fields{display:grid;gap:8px}.quiz-option-field{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:#18315a}.quiz-option-field .input{flex:1;min-width:0}.quiz-remove-question{color:#a12520;cursor:pointer}
 .screen-body--mata-kuliah .table-panel table{table-layout:fixed}
 .screen-body--mata-kuliah .table-panel th:nth-child(1),.screen-body--mata-kuliah .table-panel td:nth-child(1){width:180px}
 .screen-body--mata-kuliah .table-panel th:nth-child(3),.screen-body--mata-kuliah .table-panel td:nth-child(3){width:90px}

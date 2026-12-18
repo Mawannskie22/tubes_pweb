@@ -63,7 +63,7 @@
                     @else
                         <select class="input" id="user-role" name="role" required
                             @error('role') aria-invalid="true" aria-describedby="user-role-error" @enderror>
-                            @foreach (\App\Enums\UserRole::cases() as $option)
+                            @foreach ([\App\Enums\UserRole::Asprak, \App\Enums\UserRole::Praktikan] as $option)
                                 <option value="{{ $option->value }}" @selected(old('role', $user?->role->value ?? 'praktikan') === $option->value)>{{ $option->label() }}</option>
                             @endforeach
                         </select>

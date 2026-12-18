@@ -9,6 +9,9 @@
             ['dashboard', 'Beranda'], ['antrean', 'Penilaian'],
             ['tugas', 'Tugas'], ['materi', 'Materi'], ['kuis', 'Kuis'], ['rekap', 'Rekap nilai'],
         ],
+        'superadmin' => [
+            ['dashboard', 'Beranda'], ['aslab', 'Akun Aslab'], ['penugasan', 'Penugasan Asprak'],
+        ],
         default => [
             ['dashboard', 'Ringkasan'], ['pengguna', 'Pengguna'],
             ['mata-kuliah', 'Mata kuliah'], ['kelas', 'Kelas'],
@@ -31,12 +34,13 @@
         <strong>LMS Labor</strong>
         <small>Telkom University</small>
     </a>
-    <p class="nav-caption">{{ $role === 'admin' ? 'ADMINISTRASI' : 'RUANG AKADEMIK' }}</p>
-    <nav class="side-nav" aria-label="{{ $role === 'admin' ? 'Menu admin' : 'Menu utama' }}">
+    <p class="nav-caption">{{ $role === 'admin' ? 'ADMINISTRASI' : ($role === 'superadmin' ? 'DOSEN KOORDINATOR' : 'RUANG AKADEMIK') }}</p>
+    <nav class="side-nav" aria-label="{{ in_array($role, ['admin', 'superadmin'], true) ? 'Menu pengelola' : 'Menu utama' }}">
         @foreach ($navigation as [$destination, $label])
             @php
                 $url = match (true) {
                     $role === 'admin' => route('admin.'.$destination.'.index'),
+                    $role === 'superadmin' => route('superadmin.'.$destination.'.index'),
                     in_array($destination, ['tugas', 'materi', 'kuis', 'nilai', 'rekap'], true) => route($role.'.'.$destination.'.index'),
                     $role === 'asprak' && $destination === 'antrean' => route('asprak.antrean.index'),
                     $role === 'praktikan' && $destination === 'enrollment' => route('praktikan.enrollment.index'),
@@ -50,7 +54,7 @@
         @endforeach
     </nav>
     <div class="sidebar-bottom">
-        @if ($role !== 'admin')<a class="text-link sidebar-help" href="{{ route('help.create') }}"><span class="nav-icon" aria-hidden="true">@include('lms.partials.navigation-icon', ['name' => 'bantuan'])</span>Butuh bantuan?</a>@endif
+        @if (! in_array($role, ['admin', 'superadmin'], true))<a class="text-link sidebar-help" href="{{ route('help.create') }}"><span class="nav-icon" aria-hidden="true">@include('lms.partials.navigation-icon', ['name' => 'bantuan'])</span>Butuh bantuan?</a>@endif
         <div class="person">
             <span class="avatar" aria-hidden="true">{{ str($user->name)->substr(0, 1)->upper() }}</span>
             <span class="sidebar-account">

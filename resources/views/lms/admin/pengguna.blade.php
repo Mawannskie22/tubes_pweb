@@ -2,7 +2,7 @@
     'role' => 'admin',
     'page' => 'pengguna',
     'title' => 'Pengguna dan peran',
-    'subtitle' => 'Kelola akun, peran, dan status pengguna.',
+    'subtitle' => 'Kelola akun Asprak dan Praktikan.',
 ])
 
 @section('content')
@@ -32,7 +32,7 @@
                 <label class="text-sm font-semibold" for="users-role">Peran</label>
                 <select class="input" id="users-role" name="role">
                     <option value="">Semua peran</option>
-                    @foreach (\App\Enums\UserRole::cases() as $option)
+                    @foreach ([\App\Enums\UserRole::Asprak, \App\Enums\UserRole::Praktikan] as $option)
                         <option value="{{ $option->value }}" @selected($selectedRole === $option->value)>{{ $option->label() }}</option>
                     @endforeach
                 </select>

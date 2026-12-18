@@ -4,12 +4,14 @@
             <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
             @break
         @case('pengguna')
+        @case('aslab')
             <circle cx="9" cy="8" r="3"/><path d="M3.5 20v-2a5.5 5.5 0 0 1 11 0v2M17 11a3 3 0 1 0-1-5.8M17 14a5 5 0 0 1 3.5 4.8V20"/>
             @break
         @case('mata-kuliah')
             <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/>
             @break
         @case('kelas')
+        @case('penugasan')
             <rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 5V3M16 5V3M3 10h18M8 15h3M14 15h2"/>
             @break
         @case('enrollment')

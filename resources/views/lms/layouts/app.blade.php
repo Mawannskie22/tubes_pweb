@@ -6,8 +6,8 @@
     <title>{{ $title }} · LMS Labor</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body @class(['admin-interface' => $role === 'admin'])>
-    @if ($role === 'admin')
+<body @class(['admin-interface' => in_array($role, ['admin', 'superadmin'], true)])>
+    @if (in_array($role, ['admin', 'superadmin'], true))
         <a class="admin-skip-link" href="#main-content">Lewati ke konten</a>
     @endif
     <div class="app-shell">

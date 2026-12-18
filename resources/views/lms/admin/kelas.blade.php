@@ -2,7 +2,7 @@
     'role' => 'admin',
     'page' => 'kelas',
     'title' => 'Kelas',
-    'subtitle' => 'Kelola kelas praktikum, asisten, periode, dan bobot nilai.',
+    'subtitle' => 'Kelola kelas praktikum, periode, dan bobot nilai. Penugasan Asprak ditentukan Dosen Koordinator.',
 ])
 
 @section('content')

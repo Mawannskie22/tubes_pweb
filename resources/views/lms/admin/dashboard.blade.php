@@ -39,12 +39,12 @@
             <div class="admin-section-heading">
                 <div>
                     <h2 id="admin-roles-heading">Pengguna per peran</h2>
-                    <p>Jumlah akun aktif pada setiap peran.</p>
+                        <p>Jumlah akun Asprak dan Praktikan yang aktif.</p>
                 </div>
             </div>
             @if ($activeAccountCount > 0)
                 <ul class="admin-role-list" role="list">
-                    @foreach ([\App\Enums\UserRole::Praktikan, \App\Enums\UserRole::Asprak, \App\Enums\UserRole::Admin] as $roleOption)
+                    @foreach ([\App\Enums\UserRole::Praktikan, \App\Enums\UserRole::Asprak] as $roleOption)
                         @php($count = (int) $activeAccountsByRole->get($roleOption->value, 0))
                         <li>
                             <span>{{ $roleOption->label() }}</span>
@@ -54,7 +54,7 @@
                     @endforeach
                 </ul>
             @else
-                <p class="admin-empty">Belum ada akun aktif.</p>
+                <p class="admin-empty">Belum ada akun Asprak atau Praktikan aktif.</p>
             @endif
         </section>
 

@@ -2,7 +2,7 @@
     'role' => 'admin',
     'page' => 'kelas',
     'title' => $kelas ? 'Edit kelas' : 'Buat kelas',
-    'subtitle' => $kelas ? 'Perbarui kelas '.$kelas->kode.' dan penugasan asistennya.' : 'Tentukan mata kuliah, periode, asisten, dan bobot penilaian.',
+    'subtitle' => $kelas ? 'Perbarui data dan bobot penilaian kelas '.$kelas->kode.'.' : 'Tentukan mata kuliah, periode, dan bobot penilaian.',
 ])
 
 @section('content')
@@ -12,8 +12,6 @@
         $courseId = old('mata_kuliah_id', $kelas?->mata_kuliah_id);
         $semester = old('semester', $kelas?->semester ?? 'Ganjil');
         $status = old('is_active', (int) ($kelas?->is_active ?? true));
-        $selectedAssistantIds = array_map('strval', array_filter((array) old('asisten_ids', $errors->any() ? [] : $assignedAssistantIds), 'is_scalar'));
-        $assistantError = $errors->first('asisten_ids') ?: $errors->first('asisten_ids.*');
     @endphp
 
     <section class="admin-panel max-w-3xl" aria-labelledby="class-details-heading">
@@ -90,28 +88,19 @@
                 </div>
             </div>
 
-            <fieldset class="min-w-0 border-t border-slate-200 pt-3" @if ($assistantError) aria-describedby="class-assistants-error" @endif>
-                <legend class="text-sm font-semibold">Asisten praktikum (opsional)</legend>
-                @if ($assistants->isEmpty())
-                    <p class="admin-field-hint">Belum ada asisten yang bisa dipilih. Kelola akun Asprak dari <a class="text-link" href="{{ route('admin.pengguna.index', ['role' => 'asprak']) }}">halaman Pengguna</a>.</p>
-                @else
-                    <div class="max-h-60 overflow-auto rounded-lg border border-slate-200">
-                        @foreach ($assistants as $assistant)
-                            <label class="flex min-h-11 cursor-pointer items-start gap-3 border-b border-slate-200 px-3 py-2 text-sm last:border-b-0 hover:bg-slate-50">
-                                <input class="mt-1 size-4 shrink-0 accent-blue-700" type="checkbox" name="asisten_ids[]" value="{{ $assistant->id }}"
-                                    @checked(in_array((string) $assistant->id, $selectedAssistantIds, true))>
-                                <span class="min-w-0 wrap-anywhere">
-                                    <strong class="block">{{ $assistant->name }}</strong>
-                                    <small class="block text-slate-600">{{ $assistant->email }}{{ ! $assistant->is_active || $assistant->role !== \App\Enums\UserRole::Asprak ? ' · Penugasan lama' : '' }}</small>
-                                </span>
-                            </label>
+            <section class="min-w-0 border-t border-slate-200 pt-3" aria-labelledby="class-assistants-heading">
+                <h3 class="text-sm font-semibold" id="class-assistants-heading">Asprak pengajar</h3>
+                <p class="admin-field-hint">Penugasan Asprak ditentukan oleh Dosen Koordinator.</p>
+                @if ($kelas && $kelas->asisten->isNotEmpty())
+                    <ul class="mt-3 space-y-1 text-sm" role="list">
+                        @foreach ($kelas->asisten as $assistant)
+                            <li>{{ $assistant->name }}{{ ! $assistant->is_active || $assistant->role !== \App\Enums\UserRole::Asprak ? ' (penugasan lama)' : '' }}</li>
                         @endforeach
-                    </div>
+                    </ul>
+                @else
+                    <p class="mt-3 text-sm text-slate-600">Belum ditugaskan</p>
                 @endif
-                @if ($assistantError)
-                    <p class="admin-field-error" id="class-assistants-error">{{ $assistantError }}</p>
-                @endif
-            </fieldset>
+            </section>
 
             <fieldset class="min-w-0 border-t border-slate-200 pt-3" data-class-weights aria-describedby="class-weights-hint{{ $errors->has('bobot') ? ' class-weights-error' : '' }}">
                 <legend class="text-sm font-semibold">Bobot penilaian</legend>

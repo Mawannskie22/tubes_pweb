@@ -35,9 +35,11 @@ class DemoSeeder extends Seeder
 
         $this->call(MataKuliahSeeder::class);
 
+        $this->user('dosen.demo@kampus.test', 'Dr. Maya Pramesti', UserRole::SuperAdmin, null, $password);
         $admin = $this->user('admin.demo@kampus.test', 'Admin Demo Laboratorium', UserRole::Admin, null, $password);
         $asprakGo = $this->user('nadia.asprak@kampus.test', 'Nadia Putri', UserRole::Asprak, '202410101', $password);
         $asprakCpp = $this->user('raka.asprak@kampus.test', 'Raka Pratama', UserRole::Asprak, '202410102', $password);
+        $this->user('farhan.asprak@kampus.test', 'Farhan Aditya', UserRole::Asprak, '202410103', $password);
         $alya = $this->user('alya.praktikan@kampus.test', 'Alya Maharani', UserRole::Praktikan, '202620101', $password);
         $bima = $this->user('bima.praktikan@kampus.test', 'Bima Saputra', UserRole::Praktikan, '202620102', $password);
         $citra = $this->user('citra.praktikan@kampus.test', 'Citra Ramadhani', UserRole::Praktikan, '202620103', $password);
@@ -45,6 +47,7 @@ class DemoSeeder extends Seeder
 
         $goClass = $this->kelas('AP-203', 'AP-A', 'Ganjil', $asprakGo);
         $cppClass = $this->kelas('SD-204', 'SD-A', 'Genap', $asprakCpp);
+        $this->kelas('AP-203', 'AP-B', 'Ganjil');
 
         foreach ([$goClass, $cppClass] as $class) {
             $this->enroll($class, $alya, EnrollmentStatus::Approved, $admin);
@@ -147,7 +150,7 @@ CPP);
         return $user;
     }
 
-    private function kelas(string $courseCode, string $classCode, string $semester, User $asprak): KelasPraktikum
+    private function kelas(string $courseCode, string $classCode, string $semester, ?User $asprak = null): KelasPraktikum
     {
         $course = MataKuliah::query()->where('kode', $courseCode)->firstOrFail();
 
@@ -159,7 +162,9 @@ CPP);
             ['mata_kuliah_id' => $course->id, 'kode' => $classCode, 'semester' => $semester, 'tahun_ajaran' => '2026/2027'],
             ['is_active' => true, 'bobot_tp' => 60, 'bobot_tr' => 20, 'bobot_kuis' => 20],
         );
-        $class->asisten()->syncWithoutDetaching([$asprak->id]);
+        if ($class->wasRecentlyCreated && $asprak !== null) {
+            $class->asisten()->attach($asprak);
+        }
 
         return $class;
     }

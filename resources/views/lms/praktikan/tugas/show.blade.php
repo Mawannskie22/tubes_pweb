@@ -1,13 +1,14 @@
 @extends('lms.layouts.app', [
-    'role' => 'praktikan', 'page' => 'tugas', 'title' => $task->jenis.' · '.$task->judul,
-    'subtitle' => $task->kelasPraktikum->mataKuliah->nama.' · '.$task->kelasPraktikum->kode,
+    'role' => 'praktikan', 'page' => 'tugas', 'title' => $task->judul,
+    'subtitle' => $task->jenis.' · '.$task->kelasPraktikum->mataKuliah->nama.' · '.$task->kelasPraktikum->kode,
     'showClassContext' => false,
 ])
 
 @section('content')
-    <section class="panel max-w-3xl">
+    <div class="split task-work">
+    <section class="panel">
         <div class="section-heading"><h2>Instruksi tugas</h2></div>
-        <p class="text-sm">Tenggat: {{ $task->tenggat_at->timezone(\App\Models\TugasPraktikum::DEADLINE_TIMEZONE)->format('d/m/Y H:i') }} WIB</p>
+        <p class="deadline">Tenggat: {{ $task->tenggat_at->timezone(\App\Models\TugasPraktikum::DEADLINE_TIMEZONE)->format('d/m/Y H:i') }} WIB</p>
         <p class="mt-4 whitespace-pre-wrap text-sm">{{ $task->deskripsi }}</p>
         @if ($task->tipe_pengumpulan === 'kode')
             <div class="mt-5 rounded-xl border border-slate-200 p-4">
@@ -26,11 +27,11 @@
         <a class="button button--soft mt-4" href="{{ route('praktikan.tugas.index') }}">Kembali ke tugas</a>
     </section>
 
-    <section class="panel mt-5 max-w-3xl">
+    <section class="panel">
         <div class="section-heading"><div><h2>Pengumpulan</h2><p>Maksimal 3 percobaan. {{ $task->tipe_pengumpulan === 'kode' ? 'Kode diperiksa otomatis.' : 'Nilai muncul setelah diperiksa.' }}</p></div></div>
         @if ($errors->any())<p class="form-error" role="alert">{{ $errors->first() }}</p>@endif
         @if ($task->submissions->isNotEmpty())
-            <ul class="divide-y divide-slate-200 text-sm">
+            <ul id="attempt-history" aria-live="polite" class="divide-y divide-slate-200 text-sm">
                 @foreach ($task->submissions as $submission)
                     <li class="py-3">
                         <strong>Percobaan {{ $submission->attempt_number }}</strong> · {{ $submission->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB
@@ -38,18 +39,12 @@
                         @if (in_array($submission->judge_status, ['queued', 'running'], true))<span data-judge-status-url="{{ route('praktikan.submission.status', $submission) }}"></span>@endif
                         @if ($submission->repository_url)<a class="text-link" href="{{ $submission->repository_url }}" target="_blank" rel="noopener noreferrer">Lihat repository</a>@endif
                         @if ($submission->file_path)<a class="text-link" href="{{ route('praktikan.submission.download', $submission) }}">Unduh berkas</a>@endif
-                        @if ($submission->source_code)<details class="mt-2"><summary class="cursor-pointer font-semibold">Lihat kode ({{ strtoupper($submission->language) }})</summary><pre class="mt-2 max-h-80 overflow-auto rounded-lg bg-slate-100 p-3"><code>{{ $submission->source_code }}</code></pre></details>@endif
+                        @if ($submission->source_code)<details class="mt-2"><summary class="cursor-pointer font-semibold">Lihat kode ({{ strtoupper($submission->language) }})</summary><x-code :submission="$submission" /></details>@endif
                         @if ($submission->judge_error)<p class="mt-1 text-red-800">{{ $submission->judge_error }}</p>@endif
-                        @if ($submission->feedback)<p class="mt-1">{{ $submission->feedback }}</p>@endif
+                        @if ($submission->feedback)<p class="feedback"><strong>Umpan balik</strong><br>{{ $submission->feedback }}</p>@endif
                         @if ($submission->judge_results)
-                            <ul class="mt-2 grid gap-1">
-                                @foreach ($submission->judge_results as $result)
-                                    <li>Test case {{ $result['urutan'] }} {{ $result['is_sample'] ? '(contoh)' : '(tersembunyi)' }}: {{ ['passed' => 'Lulus', 'wrong_answer' => 'Jawaban salah', 'execution_error' => 'Kesalahan eksekusi'][$result['status']] ?? $result['status'] }}
-                                        @if ($result['is_sample'] && $result['error'])<pre class="mt-1 overflow-auto rounded-lg bg-slate-100 p-2">{{ $result['error'] }}</pre>@endif
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
+            <x-test-results :results="$submission->judge_results" />
+        @endif
                     </li>
                 @endforeach
             </ul>
@@ -68,8 +63,17 @@
                 @else
                     <p class="text-sm font-semibold">Bahasa pemrograman: {{ config('judge0.language_labels.'.$task->programmingLanguage()) }}</p>
                     <input type="hidden" name="language" value="{{ $task->programmingLanguage() }}">
-                    <label class="text-sm font-semibold" for="source-code">Kode program</label>
-                    <textarea class="input font-mono text-sm" id="source-code" name="source_code" rows="16" maxlength="32000" spellcheck="false" placeholder="{{ $task->programmingLanguage() === 'go' ? 'package main' : '#include <iostream>' }}" required>{{ old('source_code') }}</textarea>
+                    <div class="source editor">
+                        <div class="code-tools">
+                            <label for="source-code">Kode program</label>
+                            <button type="button" data-expand aria-pressed="false">Perluas</button>
+                        </div>
+                        <div class="code-input">
+                            <pre class="lines" aria-hidden="true"></pre>
+                            <textarea class="input font-mono text-sm" id="source-code" wrap="off" name="source_code" rows="16" maxlength="32000" spellcheck="false" placeholder="{{ $task->programmingLanguage() === 'go' ? 'package main' : '#include <iostream>' }}" required>{{ old('source_code') }}</textarea>
+                        </div>
+                        <div class="position"></div>
+                    </div>
                 @endif
                 <button class="button button--dark justify-self-start" type="submit">Kirim percobaan {{ $task->submissions->count() + 1 }}</button>
             </form>
@@ -77,19 +81,5 @@
             <p class="mt-4 text-sm text-slate-600">Pengumpulan ditutup karena tenggat lewat atau batas percobaan tercapai.</p>
         @endif
     </section>
-    @if ($task->tipe_pengumpulan === 'kode')
-        @push('scripts')
-            <script>
-                const pendingSubmissions = document.querySelectorAll('[data-judge-status-url]');
-                if (pendingSubmissions.length) {
-                    setInterval(async () => {
-                        try {
-                            const states = await Promise.all(Array.from(pendingSubmissions, element => fetch(element.dataset.judgeStatusUrl, { headers: { Accept: 'application/json' }, cache: 'no-store' }).then(response => response.json())));
-                            if (states.some(state => !['queued', 'running'].includes(state.status))) window.location.reload();
-                        } catch (_) {}
-                    }, 3000);
-                }
-            </script>
-        @endpush
-    @endif
+</div>
 @endsection

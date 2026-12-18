@@ -1,12 +1,12 @@
 @extends('lms.layouts.app', ['role' => 'praktikan', 'page' => 'kuis', 'title' => 'Kuis', 'subtitle' => 'Jadwal dan hasil kuis dari kelas yang kamu ikuti.', 'showClassContext' => false])
 
 @section('content')
-<section class="panel"><div class="section-heading"><h2>Daftar kuis</h2></div>
+<section class="panel"><div class="section-heading"><h2>Daftar kuis</h2><x-local-filter /></div>
     @if ($errors->any())<p class="form-error" role="alert">{{ $errors->first() }}</p>@endif
     <div class="table-wrap"><table><thead><tr><th>Kuis / kelas</th><th>Jadwal WIB</th><th>Durasi</th><th>Percobaan</th><th>Nilai tertinggi</th><th></th></tr></thead><tbody>
     @forelse ($quizzes as $quiz)
         @php($active = $quiz->attempts->first(fn ($item) => $item->submitted_at === null && now()->lessThan($item->expires_at)))
-        <tr><td><strong>{{ $quiz->judul }}</strong><small>{{ $quiz->kelasPraktikum->mataKuliah->nama }} · {{ $quiz->kelasPraktikum->kode }}</small></td>
+        <tr id="quiz-{{ $quiz->id }}" data-entry><td><strong>{{ $quiz->judul }}</strong><small>{{ $quiz->kelasPraktikum->mataKuliah->nama }} · {{ $quiz->kelasPraktikum->kode }}</small></td>
             <td>{{ $quiz->mulai_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} – {{ $quiz->selesai_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }}</td>
             <td>{{ $quiz->durasi_menit }} menit</td><td>{{ $quiz->attempts->count() }}/{{ $quiz->max_attempts }}</td>
             <td>{{ $quiz->attempts->max('nilai') ?? '—' }}</td><td>

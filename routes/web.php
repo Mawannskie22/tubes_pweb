@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\AcademicOverview;
 use App\Enums\UserRole;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnrollmentController;
@@ -142,7 +143,7 @@ Route::prefix('praktikan')
 Route::get('/{role}/{page}', function (string $role, string $page) use ($screens) {
     abort_unless(isset($screens[$role][$page]), 404);
 
-    return view('lms.screen', [
+    return view('lms.screen', app(AcademicOverview::class)->forUser(request()->user()) + [
         'role' => $role,
         'page' => $page,
         'title' => $screens[$role][$page][0],

@@ -23,6 +23,9 @@ use App\Http\Controllers\Praktikan\MateriController as PraktikanMateriController
 use App\Http\Controllers\Praktikan\NilaiController as PraktikanNilaiController;
 use App\Http\Controllers\Praktikan\SubmissionController as PraktikanSubmissionController;
 use App\Http\Controllers\Praktikan\TugasController as PraktikanTugasController;
+use App\Http\Controllers\Superadmin\AslabController as SuperadminAslabController;
+use App\Http\Controllers\Superadmin\DashboardController as SuperadminDashboardController;
+use App\Http\Controllers\Superadmin\PenugasanAsprakController;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +52,21 @@ Route::middleware('guest')->group(function (): void {
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 Route::get('/bantuan', [HelpRequestController::class, 'create'])->name('help.create');
 Route::post('/bantuan', [HelpRequestController::class, 'store'])->middleware('throttle:help')->name('help.store');
+
+Route::prefix('superadmin')
+    ->name('superadmin.')
+    ->middleware(['auth', EnsureUserHasRole::class.':'.UserRole::SuperAdmin->value])
+    ->group(function (): void {
+        Route::get('/dashboard', SuperadminDashboardController::class)->name('dashboard.index');
+        Route::resource('aslab', SuperadminAslabController::class)
+            ->parameters(['aslab' => 'user'])
+            ->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::patch('/aslab/{user}/nonaktifkan', [SuperadminAslabController::class, 'deactivate'])->name('aslab.deactivate');
+        Route::patch('/aslab/{user}/aktifkan', [SuperadminAslabController::class, 'activate'])->name('aslab.activate');
+        Route::resource('penugasan', PenugasanAsprakController::class)
+            ->parameters(['penugasan' => 'kelas'])
+            ->only(['index', 'edit', 'update']);
+    });
 
 Route::prefix('admin')
     ->name('admin.')

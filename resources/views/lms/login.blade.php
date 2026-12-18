@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk Admin · Portal Praktikum</title>
+    <title>Masuk · Portal Praktikum</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="login-body">
@@ -38,9 +38,10 @@
         <section class="login-main">
             <div class="login-card">
                 <p class="login-eyebrow">PORTAL PRAKTIKUM</p>
-                <p class="login-role">ADMIN</p>
+                <p class="login-role">AKUN KAMPUS</p>
                 <h2>Selamat datang kembali</h2>
-                <p class="login-subtitle">Masuk sebagai Admin untuk melanjutkan.</p>
+                <p class="login-subtitle">Gunakan akun kampus untuk mengakses dashboard kamu.</p>
+                @if (session('status'))<p class="login-subtitle" role="status">{{ session('status') }}</p>@endif
 
                 <form class="login-form" method="POST" action="{{ route('login.store') }}">
                     @csrf
@@ -65,7 +66,7 @@
 
                     <div class="login-row">
                         <label class="login-check"><input type="checkbox" name="remember" value="1" @checked(old('remember'))><span>Ingat saya</span></label>
-                        <a class="login-link" href="#">Lupa kata sandi?</a>
+                        <a class="login-link" href="{{ route('password.request') }}">Lupa kata sandi?</a>
                     </div>
 
                     <button class="login-submit" type="submit">Masuk ke dashboard</button>
@@ -73,7 +74,7 @@
 
                 <div class="login-footer">
                     <span>Butuh bantuan akses?</span>
-                    <a class="login-link" href="#">Hubungi administrator</a>
+                    <a class="login-link" href="{{ route('help.create') }}">Hubungi administrator</a>
                 </div>
             </div>
         </section>

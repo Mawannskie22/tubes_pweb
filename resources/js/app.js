@@ -40,17 +40,56 @@ document.querySelectorAll('dialog').forEach((dialog) => {
 
     if (dialog.hasAttribute('data-autoopen')) {
         dialog.showModal();
+        dialog.querySelector('[aria-invalid="true"]')?.focus();
     }
 });
 
 document.querySelectorAll('[data-table-search]').forEach((input) => {
-    input.addEventListener('input', () => {
-        const table = document.getElementById(input.dataset.tableSearch);
+    const table = document.getElementById(input.dataset.tableSearch);
+    if (!table) {
+        return;
+    }
+
+    const rows = table.querySelectorAll('tbody tr:not([data-search-empty])');
+    const emptyRow = table.querySelector('[data-search-empty]');
+    const status = document.querySelector(`[data-table-status="${table.id}"]`);
+
+    const filterRows = () => {
         const search = input.value.trim().toLocaleLowerCase('id');
-        table?.querySelectorAll('tbody tr').forEach((row) => {
+        let matchedRows = 0;
+
+        rows.forEach((row) => {
             row.hidden = !row.textContent.toLocaleLowerCase('id').includes(search);
+            matchedRows += Number(!row.hidden);
         });
-    });
+
+        if (emptyRow) {
+            emptyRow.hidden = matchedRows > 0;
+        }
+
+        if (status) {
+            status.textContent = matchedRows > 0 ? `${matchedRows} hasil ditampilkan.` : emptyRow?.textContent.trim() ?? 'Tidak ada hasil.';
+        }
+    };
+
+    input.addEventListener('input', filterRows);
+    if (input.value) {
+        filterRows();
+    }
+});
+
+document.querySelectorAll('[data-class-weights]').forEach((group) => {
+    const fields = [...group.querySelectorAll('input[type="number"]')];
+    const output = group.querySelector('[data-weight-total]');
+
+    const updateTotal = () => {
+        const total = fields.reduce((sum, field) => sum + (field.valueAsNumber || 0), 0);
+        output.textContent = `Total bobot ${total}%`;
+    };
+
+    group.addEventListener('input', updateTotal);
+    updateTotal();
+    output.hidden = false;
 });
 
 document.getElementById('export-csv')?.addEventListener('click', () => {

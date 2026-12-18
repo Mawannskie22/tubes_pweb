@@ -6,6 +6,7 @@ use App\Enums\EnrollmentStatus;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\Enrollment;
+use App\Models\HelpRequest;
 use App\Models\KelasPraktikum;
 use App\Models\MataKuliah;
 use App\Models\User;
@@ -26,6 +27,7 @@ class DashboardController extends Controller
         return view('lms.admin.dashboard', [
             'activeAccountsByRole' => $activeAccountsByRole,
             'activeAccountCount' => (int) $activeAccountsByRole->sum(),
+            'openHelpCount' => HelpRequest::query()->whereNull('resolved_at')->count(),
             'courseCount' => MataKuliah::query()->count(),
             'activeClassCount' => (clone $activeClasses)->count(),
             'pendingEnrollmentCount' => (int) $enrollmentsByStatus->get(EnrollmentStatus::Pending->value, 0),

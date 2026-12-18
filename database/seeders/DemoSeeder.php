@@ -92,6 +92,30 @@ class DemoSeeder extends Seeder
             ['pertanyaan' => 'Operasi untuk menambahkan elemen ke stack adalah?', 'opsi' => ['A' => 'pop', 'B' => 'top', 'C' => 'push', 'D' => 'erase'], 'kunci' => 'C', 'poin' => 30],
             ['pertanyaan' => 'Indeks elemen pertama array C++ adalah?', 'opsi' => ['A' => '0', 'B' => '1', 'C' => '-1', 'D' => 'N'], 'kunci' => 'A', 'poin' => 30],
         ]);
+        $this->quiz($goClass, 'Kuis 2 - Algoritma dan Dasar Go', [
+            ['pertanyaan' => 'Paket standar Go untuk membaca input dan mencetak output terformat adalah?', 'opsi' => ['A' => 'math', 'B' => 'fmt', 'C' => 'time', 'D' => 'strings'], 'kunci' => 'B', 'poin' => 10],
+            ['pertanyaan' => 'Apa keluaran dari fmt.Println(3 * (2 + 4))?', 'opsi' => ['A' => '11', 'B' => '14', 'C' => '18', 'D' => '24'], 'kunci' => 'C', 'poin' => 10],
+            ['pertanyaan' => 'Tipe data Go yang menyimpan nilai benar atau salah adalah?', 'opsi' => ['A' => 'bool', 'B' => 'int', 'C' => 'string', 'D' => 'float64'], 'kunci' => 'A', 'poin' => 10],
+            ['pertanyaan' => 'Sintaks perulangan yang tersedia di Go adalah?', 'opsi' => ['A' => 'while', 'B' => 'repeat', 'C' => 'loop', 'D' => 'for'], 'kunci' => 'D', 'poin' => 10],
+            ['pertanyaan' => 'Jika x := 7, berapa hasil x % 3?', 'opsi' => ['A' => '0', 'B' => '1', 'C' => '2', 'D' => '3'], 'kunci' => 'B', 'poin' => 10],
+            ['pertanyaan' => 'Apa indeks pertama slice di Go?', 'opsi' => ['A' => '0', 'B' => '1', 'C' => '-1', 'D' => 'Panjang slice'], 'kunci' => 'A', 'poin' => 10],
+            ['pertanyaan' => 'Fungsi bawaan Go untuk mendapatkan panjang slice adalah?', 'opsi' => ['A' => 'size', 'B' => 'count', 'C' => 'len', 'D' => 'length'], 'kunci' => 'C', 'poin' => 10],
+            ['pertanyaan' => 'Berapa kompleksitas waktu pencarian linear pada N elemen dalam kasus terburuk?', 'opsi' => ['A' => 'O(1)', 'B' => 'O(log N)', 'C' => 'O(N)', 'D' => 'O(N log N)'], 'kunci' => 'C', 'poin' => 10],
+            ['pertanyaan' => 'Pada algoritma pencarian biner, data harus dalam kondisi apa?', 'opsi' => ['A' => 'Acak', 'B' => 'Terurut', 'C' => 'Unik', 'D' => 'Berjumlah genap'], 'kunci' => 'B', 'poin' => 10],
+            ['pertanyaan' => 'Apa keluaran dari fmt.Println(5 > 8)?', 'opsi' => ['A' => '5', 'B' => '8', 'C' => 'true', 'D' => 'false'], 'kunci' => 'D', 'poin' => 10],
+        ]);
+        $this->quiz($cppClass, 'Kuis 2 - Array, Stack, dan Queue C++', [
+            ['pertanyaan' => 'Header C++ yang menyediakan std::vector adalah?', 'opsi' => ['A' => '<vector>', 'B' => '<array>', 'C' => '<stack>', 'D' => '<queue>'], 'kunci' => 'A', 'poin' => 10],
+            ['pertanyaan' => 'Berapa indeks pertama array di C++?', 'opsi' => ['A' => '1', 'B' => '0', 'C' => '-1', 'D' => 'N'], 'kunci' => 'B', 'poin' => 10],
+            ['pertanyaan' => 'Struktur data yang menerapkan prinsip LIFO adalah?', 'opsi' => ['A' => 'Queue', 'B' => 'Tree', 'C' => 'Stack', 'D' => 'Graph'], 'kunci' => 'C', 'poin' => 10],
+            ['pertanyaan' => 'Operasi untuk mengambil elemen teratas stack adalah?', 'opsi' => ['A' => 'push', 'B' => 'front', 'C' => 'enqueue', 'D' => 'pop'], 'kunci' => 'D', 'poin' => 10],
+            ['pertanyaan' => 'Struktur data yang menerapkan prinsip FIFO adalah?', 'opsi' => ['A' => 'Queue', 'B' => 'Stack', 'C' => 'Heap', 'D' => 'Set'], 'kunci' => 'A', 'poin' => 10],
+            ['pertanyaan' => 'Operasi untuk menambah elemen ke akhir queue adalah?', 'opsi' => ['A' => 'pop', 'B' => 'push', 'C' => 'top', 'D' => 'erase'], 'kunci' => 'B', 'poin' => 10],
+            ['pertanyaan' => 'Kompleksitas akses elemen array melalui indeks adalah?', 'opsi' => ['A' => 'O(N)', 'B' => 'O(log N)', 'C' => 'O(1)', 'D' => 'O(N log N)'], 'kunci' => 'C', 'poin' => 10],
+            ['pertanyaan' => 'Method std::vector untuk menambah elemen di akhir adalah?', 'opsi' => ['A' => 'insert_front', 'B' => 'append', 'C' => 'enqueue', 'D' => 'push_back'], 'kunci' => 'D', 'poin' => 10],
+            ['pertanyaan' => 'Untuk mengecek apakah std::stack kosong, method yang digunakan adalah?', 'opsi' => ['A' => 'empty', 'B' => 'clear', 'C' => 'size_of', 'D' => 'null'], 'kunci' => 'A', 'poin' => 10],
+            ['pertanyaan' => 'Jika std::stack berisi 2 lalu 5, nilai yang dikembalikan top() adalah?', 'opsi' => ['A' => '2', 'B' => '5', 'C' => '7', 'D' => '0'], 'kunci' => 'B', 'poin' => 10],
+        ]);
 
         $this->gradedFile($goHomework, $bima, $asprakGo, 1, 76, 'Analisis sudah benar, tetapi contoh pengujian masih kurang.');
         $this->gradedFile($goHomework, $bima, $asprakGo, 2, 89, 'Perbaikan lengkap dan contoh pengujian mudah diikuti.');

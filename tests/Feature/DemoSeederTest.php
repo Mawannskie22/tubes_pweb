@@ -48,7 +48,13 @@ class DemoSeederTest extends TestCase
         $this->assertSame(6, Enrollment::query()->count());
         $this->assertSame(4, Enrollment::query()->where('status', EnrollmentStatus::Approved)->count());
         $this->assertSame(5, TugasPraktikum::query()->count());
-        $this->assertSame(2, Kuis::query()->count());
+        $this->assertSame(4, Kuis::query()->count());
+        $goQuiz = Kuis::query()->where('judul', 'Kuis 2 - Algoritma dan Dasar Go')->sole();
+        $cppQuiz = Kuis::query()->where('judul', 'Kuis 2 - Array, Stack, dan Queue C++')->sole();
+        $this->assertSame(10, $goQuiz->soal()->count());
+        $this->assertSame(10, $cppQuiz->soal()->count());
+        $this->assertSame(100, $goQuiz->soal()->sum('poin'));
+        $this->assertSame(100, $cppQuiz->soal()->sum('poin'));
         $this->assertSame(2, MateriPraktikum::query()->count());
         $this->assertSame(5, SubmissionTugas::query()->count());
         $this->assertSame([70, 100], AttemptKuis::query()->orderBy('nilai')->pluck('nilai')->all());
@@ -63,6 +69,9 @@ class DemoSeederTest extends TestCase
         $this->assertSame(2, MateriPraktikum::query()->get()->filter(fn (MateriPraktikum $material): bool => Storage::disk('local')->exists($material->file_path))->count());
         $this->assertStringStartsWith('%PDF-1.4', Storage::disk('local')->get(MateriPraktikum::query()->firstOrFail()->file_path));
         $this->actingAs($alya)->get(route('praktikan.tugas.show', $goTask))->assertOk()->assertSee('Penjumlahan Dua Bilangan');
+        $this->actingAs($alya)->get(route('praktikan.kuis.index'))->assertOk()
+            ->assertSeeText('Kuis 2 - Algoritma dan Dasar Go')
+            ->assertSeeText('Kuis 2 - Array, Stack, dan Queue C++');
 
         $this->actingAs($dosen)->get(route('superadmin.dashboard.index'))->assertOk()->assertSeeText('AP-B');
         $this->patch(route('superadmin.penugasan.update', $pendingClass), ['asisten_ids' => [$farhan->id]])
@@ -83,6 +92,9 @@ class DemoSeederTest extends TestCase
         $this->assertSame(3, KelasPraktikum::query()->count());
         $this->assertSame(6, Enrollment::query()->count());
         $this->assertSame(5, TugasPraktikum::query()->count());
+        $this->assertSame(4, Kuis::query()->count());
+        $this->assertSame(10, $goQuiz->soal()->count());
+        $this->assertSame(10, $cppQuiz->soal()->count());
         $this->assertSame(5, SubmissionTugas::query()->count());
         $this->assertSame([$farhan->id], $pendingClass->asisten()->pluck('users.id')->all());
         $this->assertSame([$farhan->id], $goClass->asisten()->pluck('users.id')->all());

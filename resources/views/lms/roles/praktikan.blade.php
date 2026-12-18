@@ -1,9 +1,23 @@
-@if ($page === 'dashboard')
-    <section class="panel">
-        <div class="section-heading">
-            <div><h2>Tugas dan materi</h2><p>Konten yang sudah diterbitkan untuk kelas yang kamu ikuti.</p></div>
-            <div class="flex flex-wrap gap-2"><a class="button button--dark" href="{{ route('praktikan.tugas.index') }}">Lihat tugas</a><a class="button button--soft" href="{{ route('praktikan.materi.index') }}">Lihat materi</a></div>
-        </div>
+@foreach ($requests as $registration)
+    <p class="flash-note">{{ $registration->kelasPraktikum->mataKuliah->nama }} · {{ $registration->kelasPraktikum->kode }} — {{ $registration->status->label() }}</p>
+@endforeach
+@php
+    $next = $tasks->firstWhere('submissions_count', 0);
+    $upcoming = $tasks->except($next ? [$next->id] : []);
+@endphp
+@section('priority')
+    <section class="next-task">
+        @if ($next)
+            <p>Tenggat terdekat · {{ $next->kelasPraktikum->kode }}</p>
+            <h2>{{ $next->judul }}</h2>
+            <div>
+                <time datetime="{{ $next->tenggat_at->toAtomString() }}">{{ $next->tenggat_at->timezone('Asia/Jakarta')->locale('id')->isoFormat('dddd, D MMMM · HH.mm') }} WIB</time>
+                <a class="button" href="{{ route('praktikan.tugas.show', $next) }}">Buka tugas →</a>
+            </div>
+        @else
+            <h2>Tidak ada tugas aktif yang belum dikirim.</h2>
+            <a href="{{ route('praktikan.nilai.index') }}">Lihat nilai dan umpan balik →</a>
+        @endif
     </section>
-    <section class="panel"><div class="section-heading"><div><h2>Kuis kelas</h2><p>Lihat jadwal dan hasil kuis yang sudah diterbitkan.</p></div><a class="button button--soft" href="{{ route('praktikan.kuis.index') }}">Lihat kuis</a></div></section>
-@endif
+@endsection
+@include('lms.partials.activity')

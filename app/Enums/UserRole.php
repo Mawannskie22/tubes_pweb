@@ -4,6 +4,7 @@ namespace App\Enums;
 
 enum UserRole: string
 {
+    case SuperAdmin = 'superadmin';
     case Admin = 'admin';
     case Asprak = 'asprak';
     case Praktikan = 'praktikan';
@@ -11,6 +12,7 @@ enum UserRole: string
     public function label(): string
     {
         return match ($this) {
+            self::SuperAdmin => 'Dosen Koordinator',
             self::Admin => 'Administrator',
             self::Asprak => 'Asisten praktikum',
             self::Praktikan => 'Praktikan',
@@ -20,6 +22,7 @@ enum UserRole: string
     public function dashboardUrl(): string
     {
         return match ($this) {
+            self::SuperAdmin => route('superadmin.dashboard.index'),
             self::Admin => route('admin.dashboard.index'),
             self::Asprak, self::Praktikan => route('lms.screen', ['role' => $this->value, 'page' => 'dashboard']),
         };

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\EnrollmentStatus;
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\Enrollment;
 use App\Models\KelasPraktikum;
@@ -16,6 +17,7 @@ class DashboardController extends Controller
     public function __invoke(): View
     {
         $activeAccountsByRole = User::query()->where('is_active', true)
+            ->whereIn('role', [UserRole::Asprak->value, UserRole::Praktikan->value])
             ->selectRaw('role, count(*) as total')->groupBy('role')->pluck('total', 'role');
         $activeClasses = KelasPraktikum::query()->where('is_active', true);
         $enrollmentsByStatus = Enrollment::query()

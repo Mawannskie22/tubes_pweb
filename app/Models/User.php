@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -33,6 +34,12 @@ class User extends Authenticatable
     protected function activePraktikan(Builder $query): Builder
     {
         return $query->where('role', UserRole::Praktikan->value)->where('is_active', true);
+    }
+
+    /** @return BelongsToMany<KelasPraktikum, $this> */
+    public function kelasDiajar(): BelongsToMany
+    {
+        return $this->belongsToMany(KelasPraktikum::class, 'asisten_kelas_praktikum', 'user_id', 'kelas_praktikum_id');
     }
 
     /**

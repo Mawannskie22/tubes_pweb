@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Actions\Admin\SaveUserAccount;
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\FilterUsersRequest;
 use App\Http\Requests\Admin\SaveUserRequest;
@@ -21,6 +22,7 @@ class UserController extends Controller
         $selectedRole = $filters['role'] ?? null;
 
         $users = User::query()
+            ->whereIn('role', [UserRole::Asprak->value, UserRole::Praktikan->value])
             ->when($search !== '', fn (Builder $query): Builder => $query->whereAny(['name', 'nim', 'email'], 'like', '%'.$search.'%'))
             ->when($selectedRole !== null, fn (Builder $query): Builder => $query->where('role', $selectedRole))
             ->orderBy('name')
@@ -45,6 +47,8 @@ class UserController extends Controller
 
     public function edit(User $user): View
     {
+        abort_unless(in_array($user->role, [UserRole::Asprak, UserRole::Praktikan], true), 403);
+
         return view('lms.admin.pengguna.form', compact('user'));
     }
 

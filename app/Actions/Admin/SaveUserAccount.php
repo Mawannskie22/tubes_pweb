@@ -17,28 +17,16 @@ class SaveUserAccount
     {
         try {
             DB::transaction(function () use ($admin, $attributes, $user): void {
-                $activeAdminIds = User::query()
-                    ->where('role', UserRole::Admin->value)
-                    ->where('is_active', true)
-                    ->orderBy('id')
-                    ->lockForUpdate()
-                    ->pluck('id');
+                $activeAdmin = User::query()->whereKey($admin->getKey())
+                    ->where('role', UserRole::Admin->value)->where('is_active', true)
+                    ->lockForUpdate()->exists();
 
-                abort_unless($activeAdminIds->containsStrict($admin->getKey()), 403);
+                abort_unless($activeAdmin, 403);
 
                 $account = $user === null ? new User : User::query()->lockForUpdate()->findOrFail($user->getKey());
+                abort_if($account->exists && ! in_array($account->role, [UserRole::Asprak, UserRole::Praktikan], true), 403);
+                abort_if(isset($attributes['role']) && ! in_array($attributes['role'], [UserRole::Asprak->value, UserRole::Praktikan->value], true), 403);
                 $account->forceFill($attributes);
-
-                $removesAdminAccess = $activeAdminIds->containsStrict($account->getKey())
-                    && ($account->role !== UserRole::Admin || ! $account->is_active);
-
-                if ($removesAdminAccess && $activeAdminIds->count() === 1) {
-                    throw ValidationException::withMessages(['account' => 'Setidaknya satu administrator harus tetap aktif.']);
-                }
-
-                if ($removesAdminAccess && $account->is($admin)) {
-                    throw ValidationException::withMessages(['account' => 'Kamu tidak bisa mencabut akses administrator dari akun sendiri.']);
-                }
 
                 if ($account->isDirty('email')) {
                     $account->email_verified_at = null;

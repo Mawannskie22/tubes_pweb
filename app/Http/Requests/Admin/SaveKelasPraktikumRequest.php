@@ -26,8 +26,7 @@ class SaveKelasPraktikumRequest extends FormRequest
             'semester' => ['required', 'in:Ganjil,Genap'],
             'tahun_ajaran' => ['required', 'string', 'regex:/\A[0-9]{4}\/[0-9]{4}\z/'],
             'is_active' => ['required', 'boolean'],
-            'asisten_ids' => ['sometimes', 'array', 'list'],
-            'asisten_ids.*' => ['required', 'integer', 'min:1', 'distinct'],
+            'asisten_ids' => ['prohibited'],
             'bobot_tp' => ['required', 'integer', 'between:0,100'],
             'bobot_tr' => ['required', 'integer', 'between:0,100'],
             'bobot_kuis' => ['required', 'integer', 'between:0,100'],
@@ -64,8 +63,6 @@ class SaveKelasPraktikumRequest extends FormRequest
             'kode' => 'kode kelas',
             'tahun_ajaran' => 'tahun ajaran',
             'is_active' => 'status kelas',
-            'asisten_ids' => 'asisten',
-            'asisten_ids.*' => 'asisten',
             'bobot_tp' => 'bobot TP',
             'bobot_tr' => 'bobot TR',
             'bobot_kuis' => 'bobot kuis',
@@ -85,9 +82,7 @@ class SaveKelasPraktikumRequest extends FormRequest
             'kode.alpha_dash' => 'Kode kelas hanya boleh berisi huruf, angka, tanda hubung, atau garis bawah.',
             'semester.in' => 'Pilih semester Ganjil atau Genap.',
             'is_active.boolean' => 'Pilih status kelas yang valid.',
-            'asisten_ids.array' => 'Pilih asisten dari daftar.',
-            'asisten_ids.list' => 'Pilih asisten dari daftar.',
-            'asisten_ids.*.distinct' => 'Asisten yang sama hanya boleh dipilih sekali.',
+            'asisten_ids.prohibited' => 'Penugasan Asprak hanya dapat diubah oleh Dosen Koordinator.',
         ];
     }
 }

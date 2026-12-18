@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SaveKelasPraktikumRequest;
 use App\Models\KelasPraktikum;
 use App\Models\MataKuliah;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -53,18 +52,13 @@ class KelasPraktikumController extends Controller
 
     private function form(?KelasPraktikum $kelas = null): View
     {
-        $assignedAssistantIds = $kelas?->asisten()->pluck('users.id')->all() ?? [];
+        $kelas?->load('asisten:id,name,role,is_active');
 
         $courses = MataKuliah::query()->where('is_active', true)
             ->when($kelas !== null, fn (Builder $query): Builder => $query->orWhere('id', $kelas->mata_kuliah_id))
             ->orderBy('kode')
             ->get(['id', 'kode', 'nama', 'is_active']);
 
-        $assistants = User::query()->where(fn (Builder $query): Builder => $query->activeAsprak()->orWhereIn('id', $assignedAssistantIds))
-            ->orderBy('name')
-            ->orderBy('id')
-            ->get(['id', 'name', 'email', 'role', 'is_active']);
-
-        return view('lms.admin.kelas.form', compact('kelas', 'courses', 'assistants', 'assignedAssistantIds'));
+        return view('lms.admin.kelas.form', compact('kelas', 'courses'));
     }
 }

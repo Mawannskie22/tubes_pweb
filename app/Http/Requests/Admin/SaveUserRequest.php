@@ -11,6 +11,13 @@ use Illuminate\Validation\Rule;
 
 class SaveUserRequest extends FormRequest
 {
+    public function authorize(): bool
+    {
+        $user = $this->route('user');
+
+        return $user === null || in_array($user->role, [UserRole::Asprak, UserRole::Praktikan], true);
+    }
+
     protected function prepareForValidation(): void
     {
         foreach (['email', 'nim'] as $field) {
@@ -30,7 +37,7 @@ class SaveUserRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:254', Rule::unique(User::class, 'email')->ignore($user)],
             'nim' => ['nullable', 'string', 'alpha_dash:ascii', 'max:30', Rule::unique(User::class, 'nim')->ignore($user)],
-            'role' => ['required', Rule::enum(UserRole::class)],
+            'role' => ['required', Rule::in([UserRole::Asprak->value, UserRole::Praktikan->value])],
         ];
 
         if ($user === null) {
@@ -64,7 +71,7 @@ class SaveUserRequest extends FormRequest
             'nim.max' => 'NIM maksimal 30 karakter.',
             'nim.unique' => 'NIM sudah dipakai.',
             'role.required' => 'Peran wajib dipilih.',
-            'role.enum' => 'Pilih peran dari daftar.',
+            'role.in' => 'Pilih peran dari daftar.',
             'password.required' => 'Kata sandi wajib diisi.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',

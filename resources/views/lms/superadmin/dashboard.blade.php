@@ -6,6 +6,11 @@
     'showClassContext' => false,
 ])
 
+@section('actions')
+    <a href="{{ route('superadmin.penugasan.index') }}">Tinjau penugasan Asprak</a>
+        <a class="button button--dark" href="{{ route('superadmin.aslab.create') }}">Tambah akun Aslab</a>
+@endsection
+
 @section('content')
     <div class="admin-metrics" aria-label="Ikhtisar praktikum">
         <a href="{{ route('superadmin.penugasan.index') }}">

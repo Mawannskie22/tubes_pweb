@@ -6,6 +6,10 @@
     'showClassContext' => false,
 ])
 
+@section('actions')
+    <a class="button button--dark" href="{{ route('superadmin.aslab.create') }}">Tambah Aslab</a>
+@endsection
+
 @section('content')
     @if (session('status'))
         <p class="flash-note" role="status">{{ session('status') }}</p>
@@ -21,7 +25,7 @@
                 <h2 id="aslab-heading">Daftar Aslab</h2>
                 <p>{{ $accounts->total() }} {{ $search !== '' ? 'akun ditemukan' : 'akun terdaftar' }}</p>
             </div>
-            <a class="button button--dark" href="{{ route('superadmin.aslab.create') }}">Tambah Aslab</a>
+
         </div>
 
         <form class="flex flex-wrap items-end gap-3 px-4 pb-4 sm:px-6" method="GET" action="{{ route('superadmin.aslab.index') }}">

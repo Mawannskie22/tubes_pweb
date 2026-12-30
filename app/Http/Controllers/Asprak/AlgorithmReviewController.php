@@ -12,6 +12,9 @@ use Illuminate\Validation\ValidationException;
 
 class AlgorithmReviewController extends Controller
 {
+    /**
+     * [FITUR: JUDGE0] Asprak hanya dapat mengantrekan ulang kiriman berstatus error dari kelasnya.
+     */
     public function store(Request $request, SubmissionTugas $submission): RedirectResponse
     {
         $submission = SubmissionTugas::query()->whereHas('tugas.kelasPraktikum', fn (Builder $query): Builder => $query->assignedToAsprak($request->user()))

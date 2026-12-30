@@ -23,6 +23,9 @@ class RekapController extends Controller
         return view('lms.asprak.rekap.index', compact('classes', 'report'));
     }
 
+    /**
+     * [FITUR: EKSPOR CSV] Gunakan laporan BuildGradeReport yang sama dengan tabel, lalu tulis baris CSV langsung ke respons.
+     */
     public function export(Request $request, KelasPraktikum $kelas, BuildGradeReport $build): StreamedResponse
     {
         $kelas = KelasPraktikum::query()->assignedToAsprak($request->user())->findOrFail($kelas->id);

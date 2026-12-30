@@ -29,6 +29,9 @@ class SubmissionController extends Controller
         return view('lms.asprak.submission.show', compact('submission'));
     }
 
+    /**
+     * [FITUR: NILAI MANUAL] Tunggu proses otomatis selesai. Simpan nilai 0–100, umpan balik, identitas penilai dan waktu pemeriksaan.
+     */
     public function update(Request $request, SubmissionTugas $submission): RedirectResponse
     {
         $submission = $this->assigned($request)->findOrFail($submission->id);

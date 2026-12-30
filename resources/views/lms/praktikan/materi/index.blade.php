@@ -6,6 +6,7 @@
     'showClassContext' => false,
 ])
 
+{{-- [FITUR: MATERI] Tautan unduh mengarah ke pemeriksaan akses di MateriController::download. --}}
 @section('content')
     <section class="panel" aria-labelledby="material-list-heading">
         <div class="section-heading"><h2 id="material-list-heading">Daftar materi</h2><x-local-filter /></div>

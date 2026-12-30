@@ -1,5 +1,6 @@
 @extends('lms.layouts.app', ['role' => 'praktikan', 'page' => 'kuis', 'title' => 'Hasil kuis', 'subtitle' => $quiz->judul.' · '.$quiz->kelasPraktikum->mataKuliah->nama, 'showClassContext' => false])
 
+{{-- [FITUR: NILAI KUIS] Hasil per percobaan berasal dari CompleteQuizAttempt. --}}
 @section('content')
 @php
     $bestScore = $quiz->attempts->max('nilai');

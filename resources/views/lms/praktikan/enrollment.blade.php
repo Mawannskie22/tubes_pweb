@@ -5,6 +5,7 @@
     'subtitle' => 'Ajukan permintaan masuk dan lihat status pendaftaranmu.',
 ])
 
+{{-- [FITUR: ENROLLMENT] Ajukan pendaftaran kelas dan lihat status permintaan. --}}
 @section('content')
     @if (session('status'))
         <p class="flash-note" role="status">{{ session('status') }}</p>

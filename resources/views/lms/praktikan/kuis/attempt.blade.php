@@ -1,5 +1,6 @@
 @extends('lms.layouts.app', ['role' => 'praktikan', 'page' => 'kuis', 'title' => $quiz->judul, 'subtitle' => $quiz->kelasPraktikum->mataKuliah->nama.' · '.$quiz->kelasPraktikum->kode, 'showClassContext' => false])
 
+{{-- [FITUR: KUIS] Peta soal dan hitung mundur dibantu app.js. Semua jawaban dikirim bersama saat konfirmasi. --}}
 @section('content')
 <section class="quiz-attempt" aria-label="Pengerjaan kuis">
     @if ($errors->any())<p class="form-error" role="alert">{{ $errors->first() }}</p>@endif

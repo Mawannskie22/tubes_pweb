@@ -31,6 +31,7 @@
         <div class="section-heading"><div><h2>Pengumpulan</h2><p>Maksimal 3 percobaan. {{ $task->tipe_pengumpulan === 'kode' ? 'Kode diperiksa otomatis.' : 'Nilai muncul setelah diperiksa.' }}</p></div></div>
         @if ($errors->any())<p class="form-error" role="alert">{{ $errors->first() }}</p>@endif
         @if ($task->submissions->isNotEmpty())
+            {{-- [FITUR: JUDGE0] Riwayat diperbarui selama penilaian otomatis berlangsung tanpa mengganti formulir jawaban. --}}
             <ul id="attempt-history" aria-live="polite" class="divide-y divide-slate-200 text-sm">
                 @foreach ($task->submissions as $submission)
                     <li class="py-3">
@@ -52,6 +53,7 @@
         @if ($task->tipe_pengumpulan === 'kode' && $task->programmingLanguage() === null)
             <p class="mt-4 text-sm text-red-800">Bahasa pemrograman belum tersedia untuk mata kuliah ini.</p>
         @elseif (now()->lessThanOrEqualTo($task->tenggat_at) && $task->submissions->count() < 3)
+            {{-- [FITUR: PENGUMPULAN] Form kirim tugas menyesuaikan isian dengan tipe pengumpulan yang dipilih Asprak. --}}
             <form class="mt-4 grid gap-3" method="POST" action="{{ route('praktikan.submission.store', $task) }}" enctype="multipart/form-data">
                 @csrf
                 @if ($task->tipe_pengumpulan === 'repository')

@@ -1,5 +1,6 @@
 @extends('lms.layouts.app', ['role' => 'praktikan', 'page' => 'nilai', 'title' => 'Nilai dan umpan balik', 'subtitle' => 'Lihat nilai dari kelas dengan enrollment yang disetujui.', 'showClassContext' => false])
 
+{{-- [FITUR: REKAP NILAI] Tampilkan nilai terbaik, umpan balik dan nilai akhir untuk kelas terpilih. --}}
 @section('content')
 <section class="panel"><div class="section-heading"><h2>Pilih kelas</h2></div>
     <x-grade-filter :classes="$classes" :report="$report" route-name="praktikan.nilai.index" />

@@ -14,6 +14,9 @@ class HelpRequestController extends Controller
         return view('lms.auth.help');
     }
 
+    /**
+     * [FITUR: BANTUAN] Simpan identitas pelapor, subjek dan pesan untuk ditinjau Admin.
+     */
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([

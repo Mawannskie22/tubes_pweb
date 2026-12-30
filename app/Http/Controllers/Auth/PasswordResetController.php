@@ -20,6 +20,9 @@ class PasswordResetController extends Controller
         return view('lms.auth.forgot-password');
     }
 
+    /**
+     * [FITUR: RESET PASSWORD] Kirim tautan pemulihan melalui layanan password Laravel.
+     */
     public function sendLink(Request $request): RedirectResponse
     {
         $data = $request->validate(['email' => ['required', 'email', 'max:255']]);
@@ -37,6 +40,9 @@ class PasswordResetController extends Controller
         return view('lms.auth.reset-password', ['token' => $token, 'email' => $request->query('email', '')]);
     }
 
+    /**
+     * [FITUR: RESET PASSWORD] Password::reset memeriksa token sebelum menyimpan kata sandi baru.
+     */
     public function update(Request $request): RedirectResponse
     {
         $data = $request->validate([

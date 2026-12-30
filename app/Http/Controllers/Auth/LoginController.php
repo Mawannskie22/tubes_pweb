@@ -11,6 +11,8 @@ use Illuminate\Validation\ValidationException;
 class LoginController extends Controller
 {
     /**
+     * [FITUR: LOGIN] Auth::attempt memeriksa akun aktif. Sesi diperbarui sebelum UserRole menentukan beranda.
+     *
      * Authenticate a user and start a session.
      */
     public function store(Request $request): RedirectResponse
@@ -32,6 +34,9 @@ class LoginController extends Controller
         return redirect()->to($request->user()->role->dashboardUrl());
     }
 
+    /**
+     * [FITUR: LOGIN] Keluar menghapus sesi lama dan membuat token CSRF baru.
+     */
     public function destroy(Request $request): RedirectResponse
     {
         Auth::logout();

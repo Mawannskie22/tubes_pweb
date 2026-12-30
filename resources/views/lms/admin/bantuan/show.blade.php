@@ -1,5 +1,6 @@
 @extends('lms.layouts.app', ['role' => 'admin', 'page' => 'bantuan', 'title' => 'Permintaan bantuan', 'subtitle' => $helpRequest->subject, 'showClassContext' => false])
 
+{{-- [FITUR: BANTUAN] Admin meninjau pesan dan menandai penyelesaian di halaman ini. --}}
 @section('content')
 <section class="panel max-w-3xl"><div class="section-heading"><div><h2>{{ $helpRequest->subject }}</h2><p>{{ $helpRequest->name }} · {{ $helpRequest->email }}</p></div><span class="badge">{{ $helpRequest->status === 'resolved' ? 'Selesai' : 'Baru' }}</span></div>
     <p class="whitespace-pre-wrap break-words text-sm">{{ $helpRequest->message }}</p>

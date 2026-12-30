@@ -9,6 +9,7 @@
     <a class="button button--dark" href="{{ route('admin.kelas.create') }}">Buat kelas</a>
 @endsection
 
+{{-- [FITUR: DASHBOARD] Ringkasan Admin berasal dari Admin/DashboardController. --}}
 @section('content')
     <div class="admin-metrics" aria-label="Ikhtisar aktivitas">
         <a href="{{ route('admin.pengguna.index') }}">

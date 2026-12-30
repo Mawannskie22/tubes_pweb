@@ -5,6 +5,7 @@
     'subtitle' => $kelas ? 'Perbarui data dan bobot penilaian kelas '.$kelas->kode.'.' : 'Tentukan mata kuliah, periode, dan bobot penilaian.',
 ])
 
+{{-- [FITUR: KELAS] Bobot TP, TR dan kuis diperiksa kembali oleh SaveKelasPraktikumRequest. --}}
 @section('content')
     @php
         $code = old('kode', $kelas?->kode);

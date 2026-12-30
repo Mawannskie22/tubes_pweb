@@ -9,6 +9,7 @@
     <button class="button button--dark" type="button" data-modal-open="mata-kuliah-modal" aria-haspopup="dialog">Tambah mata kuliah</button>
 @endsection
 
+{{-- [FITUR: MATA KULIAH] Daftar mata kuliah, dialog tambah dan kontrol status. --}}
 @section('content')
     @if (session('status'))
         <p class="flash-note" role="status">{{ session('status') }}</p>

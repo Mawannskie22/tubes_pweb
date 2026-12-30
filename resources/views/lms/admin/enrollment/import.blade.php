@@ -5,6 +5,7 @@
     'subtitle' => 'Unggah CSV dan periksa hasilnya sebelum mendaftarkan praktikan.',
 ])
 
+{{-- [FITUR: IMPOR CSV] Unggah berkas untuk pratinjau sebelum mengonfirmasi pendaftaran peserta. --}}
 @section('content')
     @if ($errors->hasAny(['import', 'token']))
         <p class="form-error" role="alert">{{ $errors->first('import') ?: 'Buat pratinjau baru sebelum mengonfirmasi impor.' }}</p>

@@ -5,6 +5,7 @@
     'subtitle' => 'Periksa praktikan dan kelas yang diajukan.',
 ])
 
+{{-- [FITUR: ENROLLMENT] Keputusan Admin diteruskan ke ManageEnrollment::review. --}}
 @section('content')
     @php
         $kelas = $enrollment->kelasPraktikum;

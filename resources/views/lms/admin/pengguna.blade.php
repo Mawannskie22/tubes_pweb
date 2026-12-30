@@ -9,6 +9,7 @@
     <a class="button button--dark" href="{{ route('admin.pengguna.create') }}">Tambah pengguna</a>
 @endsection
 
+{{-- [FITUR: PENGGUNA] Daftar akun, pencarian, filter peran dan tindakan Admin. --}}
 @section('content')
     @if (session('status'))
         <p class="flash-note" role="status">{{ session('status') }}</p>

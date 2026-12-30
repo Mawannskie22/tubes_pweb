@@ -22,6 +22,8 @@ class SaveSubmissionRequest extends FormRequest
     }
 
     /**
+     * [FITUR: PENGUMPULAN] Sesuaikan validasi dengan tipe tugas, termasuk berkas PDF/ZIP atau kode dan bahasa yang diizinkan.
+     *
      * @return array<string, list<string|In>>
      */
     public function rules(): array

@@ -46,6 +46,7 @@ class SaveKelasPraktikumRequest extends FormRequest
                 }
 
                 if (! $validator->errors()->hasAny(['bobot_tp', 'bobot_tr', 'bobot_kuis'])) {
+                    // [FITUR: KELAS] Pastikan jumlah bobot TP, TR dan kuis tepat 100% sebelum kelas disimpan.
                     $total = $this->integer('bobot_tp') + $this->integer('bobot_tr') + $this->integer('bobot_kuis');
                     if ($total !== 100) {
                         $validator->errors()->add('bobot', 'Total bobot TP, TR, dan kuis harus tepat 100%.');

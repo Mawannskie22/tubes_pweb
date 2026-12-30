@@ -17,7 +17,11 @@ class SaveTugasRequest extends FormRequest
             : Response::denyAsNotFound();
     }
 
-    /** @return array<string, list<string>> */
+    /**
+     * [FITUR: TEST CASE] Validasi input, output yang diharapkan, bobot poin dan penanda contoh publik.
+     *
+     * @return array<string, list<string>>
+     */
     public function rules(): array
     {
         return [

@@ -1,5 +1,6 @@
 @extends('lms.layouts.access', ['title' => 'Lupa kata sandi'])
 
+{{-- [FITUR: RESET PASSWORD] Alamat email dikirim ke PasswordResetController::sendLink. --}}
 @section('content')
 <h2>Lupa kata sandi?</h2>
 <p class="login-subtitle">Masukkan email akun untuk menerima tautan pengaturan kata sandi.</p><p class="login-subtitle">Tautan berlaku 60 menit.</p>

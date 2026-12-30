@@ -1,5 +1,6 @@
 @extends('lms.layouts.access', ['title' => 'Bantuan akses'])
 
+{{-- [FITUR: BANTUAN] Form bantuan dapat diakses sebelum masuk ke akun. --}}
 @section('content')
 <h2>Form bantuan</h2>
 <p class="login-subtitle">Pesanmu masuk ke antrean administrator untuk ditindaklanjuti.</p>

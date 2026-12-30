@@ -11,6 +11,8 @@ use Illuminate\Validation\ValidationException;
 class SaveAslabAccount
 {
     /**
+     * [FITUR: ASLAB] Simpan akun Aslab dan perubahan status aktif dari halaman Dosen Koordinator.
+     *
      * @param  array{name?: string, email?: string, nim?: ?string, password?: string, is_active?: bool}  $attributes
      */
     public function handle(User $dosen, array $attributes, ?User $user = null): void

@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class BuildDashboardOverview
 {
     /**
+     * [FITUR: DASHBOARD] Siapkan ringkasan pengajar dan kelas untuk Dosen Koordinator.
+     *
      * @return array<string, mixed>
      */
     public function handle(): array

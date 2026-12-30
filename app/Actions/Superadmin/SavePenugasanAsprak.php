@@ -11,6 +11,8 @@ use Illuminate\Validation\ValidationException;
 class SavePenugasanAsprak
 {
     /**
+     * [FITUR: PENUGASAN] Periksa Asprak aktif lalu gunakan sync agar relasi pengajar kelas sama dengan pilihan terakhir.
+     *
      * @param  list<int|string>  $assistantIds
      */
     public function handle(User $dosen, KelasPraktikum $kelas, array $assistantIds): void

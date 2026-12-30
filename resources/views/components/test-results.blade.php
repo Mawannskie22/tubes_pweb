@@ -3,6 +3,7 @@
     <h3>Hasil pengujian</h3>
     <strong>{{ collect($results)->where('status', 'passed')->count() }} dari {{ count($results) }} lulus</strong>
 </div>
+{{-- [FITUR: TEST CASE] Rincian kesalahan hanya ditampilkan untuk contoh publik. --}}
 <ul class="results">
     @foreach ($results as $result)
         <li>

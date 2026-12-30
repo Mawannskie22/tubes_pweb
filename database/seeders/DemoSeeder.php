@@ -21,6 +21,9 @@ use RuntimeException;
 
 class DemoSeeder extends Seeder
 {
+    /**
+     * [FITUR: DEMO] Buat akun, kelas, pendaftaran, tugas dan kuis contoh. Kata sandi DEMO_PASSWORD dipakai saat membuat akun baru.
+     */
     public function run(CompleteQuizAttempt $completeQuiz): void
     {
         if (! in_array(app()->environment(), ['local', 'testing'], true)) {
@@ -318,6 +321,9 @@ CPP);
         $completeQuiz->submit($student, $quiz, $attempt, $answers);
     }
 
+    /**
+     * [FITUR: DEMO] Antrekan penilaian Go atau C++ hanya ketika contoh pengumpulan pertama kali dibuat.
+     */
     private function codeSubmission(TugasPraktikum $task, User $student, string $language, string $sourceCode): void
     {
         $submission = SubmissionTugas::query()->firstOrCreate(

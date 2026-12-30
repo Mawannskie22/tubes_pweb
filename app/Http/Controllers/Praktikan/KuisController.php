@@ -44,6 +44,9 @@ class KuisController extends Controller
         return view('lms.praktikan.kuis.attempt', compact('quiz', 'attempt'));
     }
 
+    /**
+     * [FITUR: NILAI KUIS] Validasi jawaban dari formulir, lalu serahkan pemeriksaan kunci dan poin ke CompleteQuizAttempt.
+     */
     public function submit(Request $request, Kuis $kuis, AttemptKuis $attempt, CompleteQuizAttempt $complete): RedirectResponse
     {
         $quiz = $this->visible($request->user())->findOrFail($kuis->id);

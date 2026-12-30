@@ -19,6 +19,9 @@ class TugasController extends Controller
         return view('lms.praktikan.tugas.index', compact('tasks'));
     }
 
+    /**
+     * [FITUR: TEST CASE] Muat hanya contoh publik dan riwayat milik Praktikan yang sedang masuk.
+     */
     public function show(Request $request, TugasPraktikum $tugas): View
     {
         $task = $this->visibleTasks($request->user())->with([

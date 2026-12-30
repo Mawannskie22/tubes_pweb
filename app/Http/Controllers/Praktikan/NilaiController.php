@@ -10,6 +10,9 @@ use Illuminate\View\View;
 
 class NilaiController extends Controller
 {
+    /**
+     * [FITUR: REKAP NILAI] Tampilkan hasil dan umpan balik milik Praktikan untuk kelas yang dipilih.
+     */
     public function index(Request $request, BuildGradeReport $build): View
     {
         $classes = KelasPraktikum::query()->enrolledByPraktikan($request->user())->with('mataKuliah')->orderBy('kode')->get();

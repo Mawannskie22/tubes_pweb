@@ -22,6 +22,9 @@ class MateriController extends Controller
         return view('lms.praktikan.materi.index', compact('materials'));
     }
 
+    /**
+     * [FITUR: MATERI] Cari materi yang bisa diakses Praktikan sebelum mengirim berkas unduhan.
+     */
     public function download(Request $request, MateriPraktikum $materi): StreamedResponse
     {
         $material = $this->visibleMaterials($request->user())->findOrFail($materi->id);

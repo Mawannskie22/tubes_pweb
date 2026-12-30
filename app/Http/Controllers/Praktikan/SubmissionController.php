@@ -15,6 +15,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SubmissionController extends Controller
 {
+    /**
+     * [FITUR: PENGUMPULAN] Kirim data tervalidasi ke SubmitTaskAttempt. Nilai kode baru tersedia setelah worker selesai.
+     */
     public function store(SaveSubmissionRequest $request, TugasPraktikum $tugas, SubmitTaskAttempt $submit): RedirectResponse
     {
         $data = $request->validated();
@@ -31,6 +34,9 @@ class SubmissionController extends Controller
         return Storage::disk('local')->download($submission->file_path, 'submission-'.$submission->attempt_number.'.'.pathinfo($submission->file_path, PATHINFO_EXTENSION), ['Cache-Control' => 'private, no-store']);
     }
 
+    /**
+     * [FITUR: JUDGE0] Endpoint JSON ini hanya mengembalikan status pengujian milik pengirim.
+     */
     public function status(Request $request, SubmissionTugas $submission): JsonResponse
     {
         abort_unless($submission->praktikan_id === $request->user()->id && $submission->judge_status !== null, 404);

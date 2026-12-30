@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Actions\CompleteQuizAttempt;
+use App\Actions\DemoTaskGrading;
 use App\Actions\JudgeAlgorithmSubmission;
 use App\Enums\EnrollmentStatus;
 use App\Enums\UserRole;
@@ -60,7 +61,7 @@ class DemoSeeder extends Seeder
         $this->enroll($goClass, $citra, EnrollmentStatus::Pending, $admin);
         $this->enroll($cppClass, $dinda, EnrollmentStatus::Rejected, $admin);
 
-        $goTask = $this->task($goClass, 'TP 1 - Penjumlahan Dua Bilangan', 'TP', 'kode',
+        $goTask = $this->task($goClass, DemoTaskGrading::SUM, 'TP', 'kode',
             "Baca dua bilangan bulat dari standard input, lalu cetak jumlahnya.\nInput: dua integer yang dipisahkan spasi atau baris baru.\nOutput: satu integer tanpa teks tambahan.", 21);
         $this->cases($goTask, [
             ['stdin' => "3 5\n", 'expected_output' => '8', 'poin' => 20, 'is_sample' => true],
@@ -68,7 +69,7 @@ class DemoSeeder extends Seeder
             ['stdin' => "-8 3\n", 'expected_output' => '-5', 'poin' => 40, 'is_sample' => false],
         ]);
 
-        $cppTask = $this->task($cppClass, 'TP 1 - Nilai Maksimum Array', 'TP', 'kode',
+        $cppTask = $this->task($cppClass, DemoTaskGrading::MAXIMUM, 'TP', 'kode',
             "Baca N, kemudian N bilangan bulat. Cetak nilai terbesar.\nInput: N pada baris pertama (1 sampai 100), diikuti N integer.\nOutput: satu integer tanpa teks tambahan.", 21);
         $this->cases($cppTask, [
             ['stdin' => "5\n2 9 1 7 4\n", 'expected_output' => '9', 'poin' => 20, 'is_sample' => true],
@@ -76,9 +77,9 @@ class DemoSeeder extends Seeder
             ['stdin' => "1\n42\n", 'expected_output' => '42', 'poin' => 40, 'is_sample' => false],
         ]);
 
-        $goHomework = $this->task($goClass, 'TR 1 - Analisis Kompleksitas', 'TR', 'berkas',
+        $goHomework = $this->task($goClass, DemoTaskGrading::COMPLEXITY, 'TR', 'berkas',
             'Buat laporan PDF berisi kompleksitas waktu dan ruang pencarian linear, pencarian biner, dan pengurutan sederhana. Sertakan contoh input dan hasil.', 28);
-        $cppHomework = $this->task($cppClass, 'TR 1 - Laporan Implementasi Stack', 'TR', 'berkas',
+        $cppHomework = $this->task($cppClass, DemoTaskGrading::STACK, 'TR', 'berkas',
             'Implementasikan stack menggunakan array di C++, lalu kumpulkan laporan PDF berisi operasi push, pop, top, dan hasil pengujian stack kosong.', 28);
         $this->draftTask($goClass);
 
@@ -126,33 +127,8 @@ class DemoSeeder extends Seeder
         $this->gradedQuiz($completeQuiz, $goQuiz, $bima, true);
         $this->gradedQuiz($completeQuiz, $cppQuiz, $bima, false);
 
-        $this->codeSubmission($goTask, $bima, 'go', <<<'GO'
-package main
-
-import (
-    "fmt"
-    "os"
-)
-
-func main() {
-    var a, b int
-    fmt.Fscan(os.Stdin, &a, &b)
-    fmt.Println(a + b)
-}
-GO);
-        $this->codeSubmission($cppTask, $bima, 'cpp', <<<'CPP'
-#include <iostream>
-
-int main() {
-    int n, value, maximum;
-    std::cin >> n >> maximum;
-    for (int i = 1; i < n; ++i) {
-        std::cin >> value;
-        if (value > maximum) maximum = value;
-    }
-    std::cout << maximum << '\n';
-}
-CPP);
+        $this->codeSubmission($goTask, $bima, 'go', DemoTaskGrading::source(DemoTaskGrading::SUM_SOURCE));
+        $this->codeSubmission($cppTask, $bima, 'cpp', DemoTaskGrading::source(DemoTaskGrading::MAXIMUM_SOURCE));
 
         HelpRequest::query()->firstOrCreate(
             ['email' => $citra->email, 'subject' => 'Persetujuan enrollment praktikum'],

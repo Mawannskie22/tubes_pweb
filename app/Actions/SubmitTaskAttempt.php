@@ -53,7 +53,10 @@ class SubmitTaskAttempt
                     throw ValidationException::withMessages(['language' => 'Bahasa pemrograman tidak sesuai dengan mata kuliah.']);
                 }
 
+                $feedback = null;
+
                 if ($task->tipe_pengumpulan === 'berkas') {
+                    $feedback = DemoTaskGrading::reportFeedback($task, $file);
                     $path = $file->store('submission-tugas/'.$task->id, 'local');
                 }
 
@@ -65,13 +68,21 @@ class SubmitTaskAttempt
                     'source_code' => $task->tipe_pengumpulan === 'kode' ? $sourceCode : null,
                     'language' => $task->tipe_pengumpulan === 'kode' ? $language : null,
                     'judge_status' => $task->tipe_pengumpulan === 'kode' ? 'queued' : null,
+                    'nilai' => $feedback === null ? null : 100,
+                    'feedback' => $feedback,
+                    'reviewed_at' => $feedback === null ? null : now(),
                 ]);
             }, attempts: 3);
 
             // [FITUR: JUDGE0] Setelah transaksi selesai, kirim ID pengumpulan kode ke antrean grading.
             if ($submission->judge_status === 'queued') {
                 try {
-                    JudgeAlgorithmSubmission::dispatch($submission->id)->onQueue('grading');
+                    if (DemoTaskGrading::matchesCode($task, $submission->source_code)) {
+                        JudgeAlgorithmSubmission::dispatchSync($submission->id);
+                        $submission->refresh();
+                    } else {
+                        JudgeAlgorithmSubmission::dispatch($submission->id)->onQueue('grading');
+                    }
                 } catch (Throwable $exception) {
                     $submission->update(['judge_status' => 'error', 'judge_error' => 'Penilaian otomatis belum dapat dimulai. Minta Asprak menjalankan ulang.']);
                     Log::warning('Antrean penilaian algoritma gagal', ['submission_id' => $submission->id, 'exception' => $exception]);

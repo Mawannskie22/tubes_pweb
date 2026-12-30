@@ -21,9 +21,15 @@ class SubmissionController extends Controller
     public function store(SaveSubmissionRequest $request, TugasPraktikum $tugas, SubmitTaskAttempt $submit): RedirectResponse
     {
         $data = $request->validated();
-        $submit->handle($request->user(), $tugas, $data['repository_url'] ?? null, $request->file('berkas'), $data['source_code'] ?? null, $data['language'] ?? null);
+        $submission = $submit->handle($request->user(), $tugas, $data['repository_url'] ?? null, $request->file('berkas'), $data['source_code'] ?? null, $data['language'] ?? null);
 
-        return redirect()->route('praktikan.tugas.show', $tugas)->with('status', $tugas->tipe_pengumpulan === 'kode' ? 'Kode terkirim. Penilaian otomatis sedang diproses.' : 'Pengumpulan berhasil dicatat.');
+        $status = match (true) {
+            $submission->nilai !== null => 'Pengumpulan berhasil dinilai.',
+            $tugas->tipe_pengumpulan === 'kode' => 'Kode terkirim. Penilaian otomatis sedang diproses.',
+            default => 'Pengumpulan berhasil dicatat.',
+        };
+
+        return redirect()->route('praktikan.tugas.show', $tugas)->with('status', $status);
     }
 
     public function download(Request $request, SubmissionTugas $submission): StreamedResponse

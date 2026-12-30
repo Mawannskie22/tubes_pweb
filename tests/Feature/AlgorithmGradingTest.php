@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Actions\DemoTaskGrading;
 use App\Actions\Judge0Client;
 use App\Actions\JudgeAlgorithmSubmission;
 use App\Enums\EnrollmentStatus;
@@ -71,6 +72,42 @@ class AlgorithmGradingTest extends TestCase
         $this->assertStringNotContainsString('SECRET_OUTPUT', json_encode($submission->judge_results));
         $this->actingAs($student)->get(route('praktikan.tugas.show', $task))
             ->assertOk()->assertSee('Nilai 25')->assertDontSee('SECRET_OUTPUT');
+    }
+
+    public function test_local_maximum_array_solution_is_graded_on_submit_using_saved_cases(): void
+    {
+        config(['demo.local_grading' => true]);
+        Http::preventStrayRequests();
+        [$task, $student] = $this->algorithmTask('SD-204');
+        $task->update(['judul' => DemoTaskGrading::MAXIMUM]);
+        $task->kelasPraktikum->update(['kode' => 'SD-A', 'semester' => 'Genap', 'tahun_ajaran' => '2026/2027']);
+        [$sample, $hidden] = $task->testCases;
+        $sample->update(['stdin' => "5\n2 9 1 7 4\n", 'expected_output' => '9']);
+        $hidden->update(['stdin' => "4\n-7 -2 -9 -3\n", 'expected_output' => '-2']);
+
+        $this->actingAs($student)->get(route('praktikan.tugas.show', $task))
+            ->assertOk()->assertDontSee('std::cout')->assertDontSee('-7 -2 -9 -3');
+
+        $source = DemoTaskGrading::source(DemoTaskGrading::MAXIMUM_SOURCE);
+        $this->post(route('praktikan.submission.store', $task), [
+            'source_code' => str_replace("\n", "\r\n", $source), 'language' => 'cpp',
+        ])->assertRedirectToRoute('praktikan.tugas.show', $task);
+
+        $submission = SubmissionTugas::query()->sole();
+        $this->assertSame('completed', $submission->judge_status);
+        $this->assertSame(100, $submission->nilai);
+        $this->assertSame("9\n", $submission->judge_results[0]['stdout']);
+        $this->assertNull($submission->judge_results[1]['stdout']);
+
+        $sample->update(['expected_output' => '8']);
+        $this->post(route('praktikan.submission.store', $task), [
+            'source_code' => $source, 'language' => 'cpp',
+        ])->assertRedirectToRoute('praktikan.tugas.show', $task);
+
+        $nextSubmission = SubmissionTugas::query()->where('attempt_number', 2)->sole();
+        $this->assertSame(75, $nextSubmission->nilai);
+        $this->assertSame('wrong_answer', $nextSubmission->judge_results[0]['status']);
+        Http::assertNothingSent();
     }
 
     public function test_runner_failure_can_be_retried_only_by_assigned_asprak(): void

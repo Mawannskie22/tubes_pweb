@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Actions\DemoTaskGrading;
 use App\Enums\EnrollmentStatus;
 use App\Enums\UserRole;
 use App\Models\Enrollment;
 use App\Models\KelasPraktikum;
+use App\Models\MataKuliah;
 use App\Models\SubmissionTugas;
 use App\Models\TugasPraktikum;
 use App\Models\User;
@@ -74,5 +76,33 @@ class SubmissionWorkflowTest extends TestCase
         $this->actingAs($other)->get(route('asprak.antrean.show', $submission))->assertNotFound();
         $this->get(route('asprak.antrean.download', $submission))->assertNotFound();
         $this->actingAs($assigned)->get(route('asprak.antrean.download', $submission))->assertOk();
+    }
+
+    public function test_local_report_grade_requires_the_matching_reviewed_example(): void
+    {
+        config(['demo.local_grading' => true]);
+        Storage::fake('local');
+        $course = MataKuliah::factory()->create(['kode' => 'AP-203']);
+        $class = KelasPraktikum::factory()->for($course, 'mataKuliah')->create([
+            'kode' => 'AP-A', 'semester' => 'Ganjil', 'tahun_ajaran' => '2026/2027',
+        ]);
+        $task = TugasPraktikum::factory()->published()->for($class, 'kelasPraktikum')->create([
+            'judul' => DemoTaskGrading::COMPLEXITY, 'tipe_pengumpulan' => 'berkas',
+        ]);
+        $student = Enrollment::factory()->for($class, 'kelasPraktikum')->reviewedAs(EnrollmentStatus::Approved)->create()->praktikan;
+
+        $this->actingAs($student)->post(route('praktikan.submission.store', $task), [
+            'berkas' => UploadedFile::fake()->createWithContent('laporan.pdf', file_get_contents(resource_path('demo-answers/laporan-implementasi-stack.pdf'))),
+        ])->assertRedirectToRoute('praktikan.tugas.show', $task);
+        $this->assertNull(SubmissionTugas::query()->sole()->nilai);
+
+        $this->post(route('praktikan.submission.store', $task), [
+            'berkas' => UploadedFile::fake()->createWithContent('laporan.pdf', file_get_contents(resource_path('demo-answers/analisis-kompleksitas.pdf'))),
+        ])->assertRedirectToRoute('praktikan.tugas.show', $task);
+
+        $gradedSubmission = SubmissionTugas::query()->where('attempt_number', 2)->sole();
+        $this->assertSame(100, $gradedSubmission->nilai);
+        $this->assertNotNull($gradedSubmission->reviewed_at);
+        Storage::disk('local')->assertExists($gradedSubmission->file_path);
     }
 }

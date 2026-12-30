@@ -59,6 +59,9 @@ class UserController extends Controller
         return redirect()->route('admin.pengguna.index')->with('status', 'Perubahan pengguna berhasil disimpan.');
     }
 
+    /**
+     * [FITUR: PENGGUNA] Nonaktifkan akun agar tidak bisa masuk kembali.
+     */
     public function deactivate(Request $request, User $user, SaveUserAccount $saveUser): RedirectResponse
     {
         $saveUser->handle($request->user(), ['is_active' => false], $user);

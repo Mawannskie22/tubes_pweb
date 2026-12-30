@@ -23,6 +23,9 @@ class HelpRequestController extends Controller
         return view('lms.admin.bantuan.show', ['helpRequest' => $bantuan]);
     }
 
+    /**
+     * [FITUR: BANTUAN] Tandai laporan selesai dan catat waktu serta Admin yang menanganinya.
+     */
     public function update(Request $request, HelpRequest $bantuan): RedirectResponse
     {
         $bantuan->update(['status' => 'resolved', 'resolved_at' => now(), 'resolved_by' => $request->user()->id]);

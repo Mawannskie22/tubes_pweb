@@ -22,6 +22,9 @@ class EnrollmentImportController extends Controller
         return view('lms.admin.enrollment.import', compact('preview'));
     }
 
+    /**
+     * [FITUR: IMPOR CSV] Simpan hasil pratinjau, ID Admin dan token konfirmasi di sesi.
+     */
     public function preview(Request $request, PreviewEnrollmentImport $import): RedirectResponse
     {
         $request->session()->forget(self::PREVIEW_SESSION);
@@ -43,6 +46,9 @@ class EnrollmentImportController extends Controller
         return redirect()->route('admin.enrollment.import.index');
     }
 
+    /**
+     * [FITUR: IMPOR CSV] Cocokkan token dan pastikan semua baris valid sebelum memanggil ApplyEnrollmentImport.
+     */
     public function store(Request $request, ApplyEnrollmentImport $import): RedirectResponse
     {
         $data = $request->validate(['token' => ['required', 'string', 'size:40']]);

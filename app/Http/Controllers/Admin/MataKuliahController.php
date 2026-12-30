@@ -44,6 +44,9 @@ class MataKuliahController extends Controller
             ->with('status', 'Perubahan mata kuliah '.$mataKuliah->kode.' berhasil disimpan.');
     }
 
+    /**
+     * [FITUR: MATA KULIAH] Ubah status mata kuliah yang ikut menentukan apakah kelas terbuka untuk pendaftaran.
+     */
     public function updateStatus(Request $request, MataKuliah $mataKuliah): RedirectResponse
     {
         $request->validate(

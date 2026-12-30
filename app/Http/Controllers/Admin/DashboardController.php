@@ -15,6 +15,9 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
+    /**
+     * [FITUR: DASHBOARD] Hitung akun, kelas, pendaftaran dan laporan bantuan yang belum selesai.
+     */
     public function __invoke(): View
     {
         $activeAccountsByRole = User::query()->where('is_active', true)

@@ -13,6 +13,9 @@ use App\Models\User;
 
 class AcademicOverview
 {
+    /**
+     * [FITUR: DASHBOARD] Batasi agenda ke kelas yang diajar atau diikuti. Asprak melihat kiriman tanpa nilai, Praktikan melihat miliknya.
+     */
     public function forUser(User $user): array
     {
         $teaching = $user->role === UserRole::Asprak;

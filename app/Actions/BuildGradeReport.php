@@ -12,7 +12,11 @@ use Illuminate\Support\Collection;
 
 class BuildGradeReport
 {
-    /** @return array{kelas: KelasPraktikum, items: Collection<int, array<string, mixed>>, rows: Collection<int, array<string, mixed>>} */
+    /**
+     * [FITUR: REKAP NILAI] Ambil nilai terbaik per tugas dan kuis. Parameter praktikan membatasi laporan ke satu peserta.
+     *
+     * @return array{kelas: KelasPraktikum, items: Collection<int, array<string, mixed>>, rows: Collection<int, array<string, mixed>>}
+     */
     public function handle(KelasPraktikum $kelas, ?User $praktikan = null): array
     {
         $kelas->load('mataKuliah');
@@ -52,6 +56,7 @@ class BuildGradeReport
 
             $categoryScores = [];
             $complete = true;
+            // [FITUR: REKAP NILAI] Kalikan rata-rata tiap kategori dengan bobotnya. Nilai akhir menunggu semua kategori berbobot lengkap.
             $final = 0.0;
 
             foreach (['TP' => $kelas->bobot_tp, 'TR' => $kelas->bobot_tr, 'Kuis' => $kelas->bobot_kuis] as $kind => $weight) {

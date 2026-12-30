@@ -10,6 +10,9 @@ use Illuminate\Validation\ValidationException;
 
 class CompleteQuizAttempt
 {
+    /**
+     * [FITUR: KUIS] Lanjutkan percobaan yang masih aktif atau periksa jadwal dan kuota sebelum membuat percobaan baru.
+     */
     public function start(User $praktikan, Kuis $kuis): AttemptKuis
     {
         return DB::transaction(function () use ($praktikan, $kuis): AttemptKuis {
@@ -52,7 +55,11 @@ class CompleteQuizAttempt
         }, attempts: 3);
     }
 
-    /** @param array<string, string> $answers */
+    /**
+     * [FITUR: NILAI KUIS] Periksa pemilik, tenggat dan ID soal. Bandingkan jawaban dengan kunci lalu hitung persentase poin benar.
+     *
+     * @param  array<string, string>  $answers
+     */
     public function submit(User $praktikan, Kuis $kuis, AttemptKuis $attempt, array $answers): AttemptKuis
     {
         return DB::transaction(function () use ($praktikan, $kuis, $attempt, $answers): AttemptKuis {
@@ -106,6 +113,9 @@ class CompleteQuizAttempt
         abort_unless($kuis->kelasPraktikum()->enrolledByPraktikan($praktikan)->exists(), 404);
     }
 
+    /**
+     * [FITUR: NILAI KUIS] Tutup percobaan yang kedaluwarsa dengan jawaban kosong dan nilai nol.
+     */
     private function expire(AttemptKuis $attempt): void
     {
         $attempt->update(['answers' => [], 'nilai' => 0, 'submitted_at' => $attempt->expires_at]);

@@ -16,7 +16,11 @@ use Throwable;
 
 class SaveClassContent
 {
-    /** @param array{judul: string, deskripsi: string, jenis: string, tipe_pengumpulan: string, tenggat: string, test_cases?: array<int, array<string, mixed>>} $data */
+    /**
+     * [FITUR: TUGAS] Simpan tugas dan tenggat dalam UTC. Tugas kode yang sudah terbit dikunci agar aturan penilaian tetap sama.
+     *
+     * @param  array{judul: string, deskripsi: string, jenis: string, tipe_pengumpulan: string, tenggat: string, test_cases?: array<int, array<string, mixed>>}  $data
+     */
     public function tugas(User $asprak, int $classId, array $data, bool $publish, ?TugasPraktikum $tugas = null): void
     {
         DB::transaction(function () use ($asprak, $classId, $data, $publish, $tugas): void {
@@ -37,6 +41,7 @@ class SaveClassContent
                 throw ValidationException::withMessages(['tipe_pengumpulan' => 'Tipe pengumpulan tidak dapat diganti setelah ada submission.']);
             }
 
+            // [FITUR: TEST CASE] Tugas kode harus punya setidaknya satu pengujian tersembunyi saat diterbitkan.
             if ($data['tipe_pengumpulan'] === 'kode' && $publish && ! collect($data['test_cases'])->contains(fn (array $case): bool => ! (bool) $case['is_sample'])) {
                 throw ValidationException::withMessages(['test_cases' => 'Sediakan minimal satu test case tersembunyi sebelum menerbitkan tugas.']);
             }
@@ -62,7 +67,11 @@ class SaveClassContent
         }, attempts: 3);
     }
 
-    /** @param array{judul: string, deskripsi?: ?string} $data */
+    /**
+     * [FITUR: MATERI] Simpan metadata dan kelola penggantian berkas materi saat Asprak mengeditnya.
+     *
+     * @param  array{judul: string, deskripsi?: ?string}  $data
+     */
     public function materi(User $asprak, int $classId, array $data, bool $publish, ?UploadedFile $file, ?MateriPraktikum $materi = null): void
     {
         $newPath = $file?->store('materi-praktikum', 'local');

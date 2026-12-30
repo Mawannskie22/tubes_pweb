@@ -21,6 +21,9 @@ class JudgeAlgorithmSubmission implements ShouldQueue
 
     public function __construct(public int $submissionId) {}
 
+    /**
+     * [FITUR: JUDGE0] Worker mengubah queued atau error menjadi running. Jika tidak ada baris yang berubah, hentikan job.
+     */
     public function handle(Judge0Client $judge): void
     {
         $claimed = SubmissionTugas::query()->whereKey($this->submissionId)
@@ -43,6 +46,7 @@ class JudgeAlgorithmSubmission implements ShouldQueue
             $total = 0;
             $results = [];
 
+            // [FITUR: TEST CASE] Setiap kasus memerlukan eksekusi sukses dan output yang cocok. Hanya contoh publik yang menyimpan detail keluaran.
             foreach ($cases as $case) {
                 /** @var AlgorithmTestCase $case */
                 $run = $judge->run($submission->source_code, $submission->language, $case->stdin);
@@ -62,6 +66,7 @@ class JudgeAlgorithmSubmission implements ShouldQueue
                 'judge_status' => 'completed',
                 'judge_results' => $results,
                 'judge_finished_at' => now(),
+                // [FITUR: JUDGE0] Skor = 100 × total poin yang lulus / total poin semua kasus, dibulatkan ke bilangan bulat.
                 'nilai' => (int) round(100 * $earned / $total),
                 'feedback' => count(array_filter($results, fn (array $result): bool => $result['status'] === 'passed')).' dari '.count($results).' test case lulus.',
             ]);
@@ -75,6 +80,9 @@ class JudgeAlgorithmSubmission implements ShouldQueue
         }
     }
 
+    /**
+     * [FITUR: JUDGE0] Samakan format akhir baris dan abaikan baris baru di ujung output. Spasi tetap diperhitungkan.
+     */
     private function normalize(string $output): string
     {
         return rtrim(str_replace(["\r\n", "\r"], "\n", $output), "\n");

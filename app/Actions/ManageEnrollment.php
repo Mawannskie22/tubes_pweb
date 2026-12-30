@@ -13,6 +13,9 @@ use Illuminate\Validation\ValidationException;
 
 class ManageEnrollment
 {
+    /**
+     * [FITUR: ENROLLMENT] Pendaftaran oleh Admin langsung disetujui. Pengajuan mandiri Praktikan masuk dengan status Pending.
+     */
     public function register(int $classId, int $studentId, ?User $admin = null): void
     {
         try {
@@ -51,6 +54,9 @@ class ManageEnrollment
         }
     }
 
+    /**
+     * [FITUR: ENROLLMENT] Periksa versi dan status permintaan agar keputusan lama tidak menimpa pengajuan baru.
+     */
     public function review(Enrollment $enrollment, User $admin, int $requestVersion, bool $approve): void
     {
         DB::transaction(function () use ($enrollment, $admin, $requestVersion, $approve): void {

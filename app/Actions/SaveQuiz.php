@@ -11,7 +11,11 @@ use Illuminate\Validation\ValidationException;
 
 class SaveQuiz
 {
-    /** @param array<string, mixed> $data */
+    /**
+     * [FITUR: KUIS] Simpan pengaturan dan soal dalam transaksi. Kuis terkunci setelah terbit atau memiliki percobaan.
+     *
+     * @param  array<string, mixed>  $data
+     */
     public function handle(User $asprak, array $data, ?Kuis $kuis = null): Kuis
     {
         return DB::transaction(function () use ($asprak, $data, $kuis): Kuis {

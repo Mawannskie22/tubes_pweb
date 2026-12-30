@@ -14,6 +14,9 @@ use Throwable;
 
 class SubmitTaskAttempt
 {
+    /**
+     * [FITUR: PENGUMPULAN] Periksa keanggotaan, tenggat dan batas tiga percobaan sebelum menyimpan kiriman dalam transaksi.
+     */
     public function handle(User $praktikan, TugasPraktikum $task, ?string $repositoryUrl, ?UploadedFile $file, ?string $sourceCode = null, ?string $language = null): SubmissionTugas
     {
         $path = null;
@@ -65,6 +68,7 @@ class SubmitTaskAttempt
                 ]);
             }, attempts: 3);
 
+            // [FITUR: JUDGE0] Setelah transaksi selesai, kirim ID pengumpulan kode ke antrean grading.
             if ($submission->judge_status === 'queued') {
                 try {
                     JudgeAlgorithmSubmission::dispatch($submission->id)->onQueue('grading');

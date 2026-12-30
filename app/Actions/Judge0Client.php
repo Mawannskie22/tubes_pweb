@@ -7,7 +7,11 @@ use RuntimeException;
 
 class Judge0Client
 {
-    /** @return array{status: int, stdout: string, error: string} */
+    /**
+     * [FITUR: JUDGE0] Kirim kode dan stdin untuk satu test case. Laravel membandingkan stdout dengan jawaban yang diharapkan.
+     *
+     * @return array{status: int, stdout: string, error: string}
+     */
     public function run(string $sourceCode, string $language, string $stdin): array
     {
         $languageId = config('judge0.languages.'.$language);

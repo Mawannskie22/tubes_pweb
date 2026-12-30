@@ -80,6 +80,7 @@ document.querySelectorAll('[data-class-weights]').forEach((group) => {
     output.hidden = false;
 });
 
+// [FITUR: NAVIGASI] Gunakan sidebar yang sama untuk menu desktop dan dialog pada ponsel.
 const navigation = document.querySelector('#navigation');
 const toggle = document.querySelector('.menu-toggle');
 const profile = document.querySelector('.profile');
@@ -138,6 +139,7 @@ document.querySelectorAll('.table-wrap').forEach(wrapper => {
     }
 });
 
+// [FITUR: KUIS] Hitung jawaban terisi dan minta konfirmasi sebelum mengirim formulir.
 document.querySelectorAll('.quiz-attempt').forEach(quiz => {
     const progress = quiz.querySelector('progress');
     const questions = [...quiz.querySelectorAll('fieldset')];
@@ -166,6 +168,7 @@ document.querySelectorAll('.quiz-attempt').forEach(quiz => {
     quiz.addEventListener('change', updateProgress);
     updateProgress();
     const deadline = quiz.querySelector('[data-quiz-deadline]');
+    // [FITUR: KUIS] Hitung mundur hanya untuk tampilan. CompleteQuizAttempt memeriksa waktu di server.
     const countdown = quiz.querySelector('[data-quiz-countdown]');
     if (deadline && countdown) {
         const expiresAt = new Date(deadline.dateTime).getTime();
@@ -192,7 +195,7 @@ window.addEventListener('pageshow', () => {
     document.querySelectorAll('form[aria-busy]').forEach(form => form.removeAttribute('aria-busy'));
 });
 
-// Refresh only the server-rendered review or attempt history, keeping drafts intact.
+// [FITUR: JUDGE0] Ambil ulang halaman saat menunggu nilai. Ganti hanya panel hasil agar draf tetap utuh.
 const waiting = document.querySelector('#review[data-waiting], #attempt-history:has([data-judge-status-url])');
 if (waiting) {
     const refresh = async () => {
@@ -250,6 +253,7 @@ document.addEventListener('click', event => {
     }
 });
 
+// [FITUR: KUIS] Tambahkan soal dari template Blade dengan indeks baru agar nama input tidak bertabrakan.
 const questions = document.querySelector('#quiz-questions');
 if (questions) {
     const add = document.querySelector('#add-question');
@@ -285,6 +289,7 @@ if (questions) {
     syncQuestions();
 }
 
+// [FITUR: PENGUMPULAN] Nomor baris dan mode lebar membantu penulisan kode. Eksekusi terjadi di Judge0.
 const editor = document.querySelector('#source-code');
 if (editor) {
     const container = editor.closest('.editor');

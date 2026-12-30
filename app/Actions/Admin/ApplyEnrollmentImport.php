@@ -15,7 +15,11 @@ class ApplyEnrollmentImport
 {
     public function __construct(private ManageEnrollment $enrollments) {}
 
-    /** @param list<array{line: int, fields: array<string, string>, class_id: int, student_id: int}> $rows */
+    /**
+     * [FITUR: IMPOR CSV] Periksa kembali data pratinjau dan daftarkan peserta dalam satu transaksi agar impor tidak parsial.
+     *
+     * @param  list<array{line: int, fields: array<string, string>, class_id: int, student_id: int}>  $rows
+     */
     public function handle(array $rows, User $admin): void
     {
         usort($rows, static fn (array $left, array $right): int => [$left['class_id'], $left['student_id']]

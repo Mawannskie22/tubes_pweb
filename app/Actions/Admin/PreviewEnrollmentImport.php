@@ -18,6 +18,8 @@ class PreviewEnrollmentImport
     public function __construct(private ReadEnrollmentCsv $reader) {}
 
     /**
+     * [FITUR: IMPOR CSV] Cocokkan email, kelas dan periode serta periksa duplikasi sebelum konfirmasi.
+     *
      * @return array{rows: list<array{line: int, fields: array<string, string>, errors: list<string>, class_id?: int, student_id?: int}>, valid_count: int}
      */
     public function handle(string $contents): array

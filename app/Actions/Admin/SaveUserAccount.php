@@ -11,6 +11,8 @@ use Illuminate\Validation\ValidationException;
 class SaveUserAccount
 {
     /**
+     * [FITUR: PENGGUNA] Simpan data akun dari formulir tambah atau edit pengguna Admin.
+     *
      * @param  array{name?: string, email?: string, nim?: ?string, role?: string, password?: string, is_active?: bool}  $attributes
      */
     public function handle(User $admin, array $attributes, ?User $user = null): void

@@ -11,7 +11,11 @@ class ReadEnrollmentCsv
 
     public const MAX_ROWS = 500;
 
-    /** @return list<array{line: int, fields: array<string, string>, errors: list<string>}> */
+    /**
+     * [FITUR: IMPOR CSV] Baca header dan baris berkas sebelum mencocokkannya dengan data kampus.
+     *
+     * @return list<array{line: int, fields: array<string, string>, errors: list<string>}>
+     */
     public function handle(string $contents): array
     {
         if (! mb_check_encoding($contents, 'UTF-8') || str_contains($contents, "\0")) {

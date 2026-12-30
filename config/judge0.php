@@ -9,6 +9,7 @@ return [
         'go' => 107,
         'cpp' => 105,
     ],
+    // [FITUR: JUDGE0] Kode mata kuliah menentukan bahasa. Daftar languages di atas memetakan bahasa ke ID Judge0.
     'course_languages' => [
         'AP-203' => 'go',
         'SD-204' => 'cpp',

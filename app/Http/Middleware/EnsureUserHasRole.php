@@ -9,6 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserHasRole
 {
     /**
+     * [FITUR: AKSES] Bandingkan peran akun dengan syarat grup atau parameter role di URL. Jika berbeda, kembalikan 403.
+     *
      * Handle an incoming request.
      *
      * @param  Closure(Request): (Response)  $next

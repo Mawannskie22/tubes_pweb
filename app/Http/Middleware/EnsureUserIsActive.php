@@ -10,6 +10,8 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserIsActive
 {
     /**
+     * [FITUR: AKSES] Akun yang dinonaktifkan saat masih masuk dipaksa keluar pada permintaan berikutnya.
+     *
      * Handle an incoming request.
      *
      * @param  Closure(Request): (Response)  $next

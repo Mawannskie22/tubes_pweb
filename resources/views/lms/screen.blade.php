@@ -10,6 +10,7 @@
     @endif
 @endsection
 
+{{-- [FITUR: DASHBOARD] Pilih isi beranda sesuai peran, lalu sertakan daftar kelas. --}}
 @section('content')
     @include('lms.roles.'.$role)
     @include('lms.partials.classroom')

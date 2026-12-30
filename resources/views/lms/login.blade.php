@@ -1,5 +1,6 @@
 @extends('lms.layouts.access', ['title' => 'Masuk'])
 
+{{-- [FITUR: LOGIN] Form ini mengirim email dan kata sandi ke login.store. --}}
 @section('content')
 <h2>Selamat datang kembali</h2>
 <p class="login-subtitle">Masuk dengan akun kampus kamu.</p>

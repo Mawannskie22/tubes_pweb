@@ -27,7 +27,11 @@ class KelasPraktikum extends Model
         return $this->belongsTo(MataKuliah::class);
     }
 
-    /** @return BelongsToMany<User, $this> */
+    /**
+     * [FITUR: PENUGASAN] Relasi banyak ke banyak antara kelas dan pengajar melalui tabel asisten_kelas_praktikum.
+     *
+     * @return BelongsToMany<User, $this>
+     */
     public function asisten(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'asisten_kelas_praktikum', 'kelas_praktikum_id', 'user_id')
@@ -50,6 +54,9 @@ class KelasPraktikum extends Model
 
     /** @param Builder<KelasPraktikum> $query */
     #[Scope]
+    /**
+     * [FITUR: AKSES] Batasi kueri ke kelas tempat pengguna ditugaskan sebagai pengajar.
+     */
     protected function assignedToAsprak(Builder $query, User $asprak): Builder
     {
         return $query->whereHas('asisten', fn (Builder $assistants): Builder => $assistants->whereKey($asprak->id));
@@ -57,6 +64,9 @@ class KelasPraktikum extends Model
 
     /** @param Builder<KelasPraktikum> $query */
     #[Scope]
+    /**
+     * [FITUR: AKSES] Hanya pendaftaran berstatus Approved yang memberi akses ke konten kelas.
+     */
     protected function enrolledByPraktikan(Builder $query, User $praktikan): Builder
     {
         return $query->whereHas('enrollments', fn (Builder $enrollments): Builder => $enrollments

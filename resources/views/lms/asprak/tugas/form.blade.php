@@ -6,6 +6,7 @@
     'showClassContext' => false,
 ])
 
+{{-- [FITUR: TUGAS] Tipe pengumpulan menentukan apakah bagian test case perlu ditampilkan. --}}
 @section('content')
     @php
         $titleValue = old('judul', $task?->judul);

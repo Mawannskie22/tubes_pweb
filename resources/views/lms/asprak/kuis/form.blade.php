@@ -1,5 +1,6 @@
 @extends('lms.layouts.app', ['role' => 'asprak', 'page' => 'kuis', 'title' => $quiz ? 'Edit kuis' : 'Buat kuis', 'subtitle' => 'Siapkan informasi kuis dan soal pilihan ganda untuk kelas.', 'showClassContext' => false])
 
+{{-- [FITUR: KUIS] Asprak mengatur jadwal, durasi, jumlah percobaan dan daftar soal. --}}
 @section('content')
 @php
     $questions = old('soal', $quiz?->soal->map(fn ($item) => ['pertanyaan' => $item->pertanyaan, 'opsi' => $item->opsi, 'kunci' => $item->kunci, 'poin' => $item->poin])->all() ?? [['pertanyaan' => '', 'opsi' => ['A' => '', 'B' => '', 'C' => '', 'D' => ''], 'kunci' => 'A', 'poin' => 10]]);

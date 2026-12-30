@@ -1,5 +1,6 @@
 @extends('lms.layouts.app', ['role' => 'asprak', 'page' => 'antrean', 'title' => 'Tinjau pengumpulan', 'subtitle' => $submission->tugas->judul, 'showClassContext' => false])
 
+{{-- [FITUR: NILAI MANUAL] Panel pemeriksaan menyandingkan jawaban dengan formulir nilai dan umpan balik. --}}
 @section('content')
 @php($pending = in_array($submission->judge_status, ['queued', 'running'], true))
 <div class="split review-work" id="review" aria-live="polite" @if ($pending) data-waiting @endif>

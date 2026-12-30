@@ -1,3 +1,4 @@
+{{-- [FITUR: TEST CASE] Satu kasus berisi input, output acuan, poin dan visibilitas untuk Praktikan. --}}
 <div class="grid gap-3 rounded-xl border border-slate-200 p-4" data-test-case data-visibility="{{ (string) ($case['is_sample'] ?? 0) === '1' ? 'sample' : 'hidden' }}">
     <div class="flex items-center justify-between"><strong class="text-sm" data-case-label>Test case {{ is_numeric($index) ? $index + 1 : 'baru' }}</strong><button class="text-link" type="button" data-remove-case>Hapus</button></div>
     <div class="grid gap-3 sm:grid-cols-2">

@@ -1,5 +1,6 @@
 @extends('lms.layouts.app', ['role' => 'asprak', 'page' => 'rekap', 'title' => 'Rekap nilai kelas', 'subtitle' => 'Nilai tertinggi per tugas dan kuis, dihitung dengan bobot kelas.', 'showClassContext' => false])
 
+{{-- [FITUR: EKSPOR CSV] Tabel rekap dan unduhan CSV menggunakan hasil BuildGradeReport yang sama. --}}
 @section('content')
 <section class="panel"><div class="section-heading"><div><h2>Pilih kelas</h2><p>Nilai akhir muncul setelah seluruh komponen berbobot dinilai.</p></div>
     @if ($report)<a class="button button--soft" href="{{ route('asprak.rekap.export', $report['kelas']) }}">Ekspor CSV</a>@endif</div>

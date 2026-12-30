@@ -6,6 +6,7 @@
     'showClassContext' => false,
 ])
 
+{{-- [FITUR: MATERI] Form unggah dan edit materi. SaveClassContent::materi mengelola berkasnya. --}}
 @section('content')
     @php
         $titleValue = old('judul', $material?->judul);

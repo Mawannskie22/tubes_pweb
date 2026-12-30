@@ -14,6 +14,9 @@ use Illuminate\View\View;
 
 class AslabController extends Controller
 {
+    /**
+     * [FITUR: ASLAB] Daftar Aslab diambil dari pengguna dengan peran Admin.
+     */
     public function index(Request $request): View
     {
         $filters = $request->validate(['search' => ['nullable', 'string', 'max:120']]);

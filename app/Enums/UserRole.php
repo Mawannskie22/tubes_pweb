@@ -19,6 +19,9 @@ enum UserRole: string
         };
     }
 
+    /**
+     * [FITUR: LOGIN] Petakan empat peran ke rute beranda setelah autentikasi berhasil.
+     */
     public function dashboardUrl(): string
     {
         return match ($this) {

@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // [FITUR: DATABASE] Tabel penghubung untuk penugasan Asprak ke kelas praktikum.
         Schema::create('asisten_kelas_praktikum', function (Blueprint $table): void {
             $table->foreignId('kelas_praktikum_id')->constrained('kelas_praktikum')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users')->restrictOnDelete();

@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // [FITUR: DATABASE] Definisi test case milik tugas. Urutan kasus harus unik dalam tugas yang sama.
         Schema::create('algorithm_test_cases', function (Blueprint $table) {
             $table->id();
             $table->foreignId('tugas_praktikum_id')->constrained('tugas_praktikum')->cascadeOnDelete();

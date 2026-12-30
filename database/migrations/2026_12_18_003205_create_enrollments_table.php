@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // [FITUR: DATABASE] Simpan hubungan peserta dengan kelas beserta status pendaftaran.
         Schema::create('enrollments', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('kelas_praktikum_id')->constrained('kelas_praktikum')->restrictOnDelete();

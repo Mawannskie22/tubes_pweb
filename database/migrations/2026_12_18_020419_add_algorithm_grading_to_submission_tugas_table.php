@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // [FITUR: DATABASE] Tambahkan kode, bahasa, status penilaian dan hasil per test case ke pengumpulan.
         Schema::table('submission_tugas', function (Blueprint $table) {
             $table->mediumText('source_code')->nullable();
             $table->string('language', 20)->nullable();

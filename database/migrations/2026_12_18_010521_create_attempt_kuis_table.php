@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // [FITUR: DATABASE] Simpan batas waktu, jawaban dan nilai tiap percobaan kuis.
         Schema::create('attempt_kuis', function (Blueprint $table) {
             $table->id();
             $table->foreignId('kuis_id')->constrained('kuis')->cascadeOnDelete();

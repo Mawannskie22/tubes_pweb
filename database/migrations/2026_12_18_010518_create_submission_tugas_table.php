@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // [FITUR: DATABASE] Setiap pengumpulan tugas dicatat sebagai percobaan milik satu Praktikan.
         Schema::create('submission_tugas', function (Blueprint $table) {
             $table->id();
             $table->foreignId('tugas_praktikum_id')->constrained('tugas_praktikum')->cascadeOnDelete();

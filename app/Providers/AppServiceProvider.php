@@ -23,6 +23,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // [FITUR: LOGIN] Batas percobaan masuk dihitung per kombinasi identitas dan IP.
         RateLimiter::for('login', function (Request $request): Limit {
             $email = $request->input('email');
             $identifier = is_string($email) ? Str::lower($email) : '';

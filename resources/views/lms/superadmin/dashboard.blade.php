@@ -11,6 +11,7 @@
         <a class="button button--dark" href="{{ route('superadmin.aslab.create') }}">Tambah akun Aslab</a>
 @endsection
 
+{{-- [FITUR: DASHBOARD] Ringkasan Dosen Koordinator berasal dari BuildDashboardOverview. --}}
 @section('content')
     <div class="admin-metrics" aria-label="Ikhtisar praktikum">
         <a href="{{ route('superadmin.penugasan.index') }}">

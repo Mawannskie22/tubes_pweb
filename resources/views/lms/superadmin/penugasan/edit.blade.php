@@ -6,6 +6,7 @@
     'showClassContext' => false,
 ])
 
+{{-- [FITUR: PENUGASAN] Daftar pengajar terpilih disimpan oleh SavePenugasanAsprak. --}}
 @section('content')
     @php($selectedAssistantIds = array_map('strval', (array) old('asisten_ids', $assignedAssistantIds)))
 

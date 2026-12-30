@@ -10,6 +10,7 @@
     <a class="button button--dark" href="{{ route('superadmin.aslab.create') }}">Tambah Aslab</a>
 @endsection
 
+{{-- [FITUR: ASLAB] Dosen Koordinator mengatur akun Admin laboratorium dari daftar ini. --}}
 @section('content')
     @if (session('status'))
         <p class="flash-note" role="status">{{ session('status') }}</p>

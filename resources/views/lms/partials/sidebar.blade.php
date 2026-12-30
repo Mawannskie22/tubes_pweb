@@ -1,3 +1,4 @@
+{{-- [FITUR: NAVIGASI] Susun menu per peran. Middleware EnsureUserHasRole tetap memeriksa akses ke URL. --}}
 @php
     $user = auth()->user();
     $navigation = match ($role) {

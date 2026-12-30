@@ -1,3 +1,4 @@
+{{-- [FITUR: KELAS] Kelompokkan materi, tugas dan kuis menurut kelas yang dapat diakses akun. --}}
 <section class="panel classroom" id="kelas">
     <div class="section-heading">
         <h2>{{ $teaching ? 'Kelas yang diajar' : 'Kelas saya' }}</h2>
